@@ -1,6 +1,6 @@
 # Kingmike3608 · Projects
 
-My portfolio, built as a glass dashboard. Live at **https://kingmike3608.github.io/**
+My portfolio. Live at **https://kingmike3608.github.io/**
 
 ![Screenshot of the portfolio dashboard](img/screenshot.webp)
 
