@@ -1,5 +1,5 @@
 /* Newest page when online, saved copy when offline. Entries are never touched here. */
-const CACHE = 'algorithm-24a969a959', FILES = ["./", "fonts/jakarta.woff2", "fonts/playfair-italic.woff2", "fonts/playfair.woff2", "icons/180.png", "icons/192.png", "icons/512.png", "icons/mask.png", "manifest.webmanifest"];
+const CACHE = 'algorithm-108b3c6977', FILES = ["./", "fonts/jakarta.woff2", "fonts/playfair-italic.woff2", "fonts/playfair.woff2", "icons/180.png", "icons/192.png", "icons/512.png", "icons/mask.png", "manifest.webmanifest"];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache:'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('algorithm-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
