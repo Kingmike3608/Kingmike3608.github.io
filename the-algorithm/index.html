@@ -207,6 +207,11 @@ form>label,.fl{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
 .chip{min-height:44px;padding:8px 14px;border-radius:14px;border-width:1px;border-style:solid;font-weight:600;font-size:15px;text-align:left;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
 .gap{margin-top:18px}
 .link{background:none;border:0;padding:0;min-height:44px;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+textarea.field{display:block;resize:vertical;font-family:inherit;line-height:1.45}
+#import-pick{width:100%;margin-top:16px}
+#import h2:focus-visible{outline:0}
+#import-say{margin-top:14px;min-height:1.55em;font-weight:600}
+.btn:disabled{opacity:.5;cursor:default}
 .act{display:flex;gap:10px;margin-top:20px}
 .act .btn:last-child{flex:1}
 @media(max-width:600px){dialog{margin:auto auto 0;width:100%;border-radius:26px 26px 0 0}dialog form{padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
@@ -355,7 +360,7 @@ form>label,.fl{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
           <label class="opt"><input type="radio" name="sound" value="off">No sound</label>
         </div></fieldset>
         <div class="data" id="install-studio" hidden><h2 style="margin-bottom:8px">Home screen</h2><p>Add The Algorithm to your home screen so it opens like any other app.</p><div class="tools" style="margin-bottom:28px"><button class="btn" id="studio-how">Show me how</button></div></div>
-        <div class="data"><h2 style="margin-bottom:8px">Your journal</h2><p id="where"></p><div class="tools"><button class="btn" id="csv">Export as CSV</button><button class="btn" id="copy">Copy as text</button></div></div>
+        <div class="data"><h2 style="margin-bottom:8px">Your journal</h2><p id="where"></p><div class="tools"><button class="btn" id="csv">Export as CSV</button><button class="btn" id="copy">Copy as text</button><button class="btn" id="bring">Import</button></div></div>
       </div>
       <div class="sticky"><div class="widget preview" aria-hidden="true" id="preview"></div></div>
     </div>
@@ -373,6 +378,19 @@ form>label,.fl{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
     <div id="when-box" class="gap" hidden><label class="fl" for="when">When</label><input class="field" type="datetime-local" id="when"></div>
     <button type="button" class="link" id="when-btn">Log it for an earlier time</button>
     <div class="act"><button type="button" class="btn" id="cancel">Cancel</button><button class="btn" id="save"></button></div>
+  </form>
+</dialog>
+
+<dialog id="import" aria-labelledby="import-t">
+  <form id="import-form" autocomplete="off">
+    <div class="sh"><h2 id="import-t" tabindex="-1" autofocus>Import entries</h2><button type="button" class="ico" id="import-x" aria-label="Close"><svg class="i"><use href="#cross"/></svg></button></div>
+    <p>Choose a file you saved with Export as CSV. It adds to your journal and skips anything already there.</p>
+    <input type="file" id="import-file" hidden accept=".csv,.txt,text/csv,text/plain,text/comma-separated-values,application/csv,application/vnd.ms-excel">
+    <button type="button" class="btn" id="import-pick">Choose a file</button>
+    <div class="gap"><label class="fl" for="import-text">Or paste what you got from Copy as text</label>
+    <textarea class="field" id="import-text" rows="4" spellcheck="false" autocapitalize="off"></textarea></div>
+    <p id="import-say" role="status"></p>
+    <div class="act"><button type="button" class="btn" id="import-no">Cancel</button><button class="btn a-s" id="import-go" disabled>Add entries</button></div>
   </form>
 </dialog>
 
@@ -440,10 +458,24 @@ function entries() {
   for (const [id, o] of ops) if (mine(o)) o.e ? m.set(id, o.e) : m.delete(id);
   return [...m].map(([id, e]) => ({id, ...e})).sort((a, b) => b.at - a.at);
 }
-function put(id, e) {
-  if (!e && mode === 'local' && !cloud.has(id)) { ops.delete(id); disk.del(OP + id); }
-  else { const o = {e, u:uid}; ops.set(id, o); diskOk = disk.set(OP + id, o); }
-  render(); flush(id);
+function stage(id, e) {
+  if (!e && mode === 'local' && !cloud.has(id)) { ops.delete(id); disk.del(OP + id); return true; }
+  const o = {e, u:uid}; ops.set(id, o); return diskOk = disk.set(OP + id, o);
+}
+function put(id, e) { stage(id, e); render(); flush(id); }
+/* Many entries at once. Where this device is the only copy, it is all or nothing. */
+function putAll(list) {
+  const was = diskOk;
+  for (const [i, [id, e]] of list.entries()) if (!stage(id, e) && mode !== 'cloud') {
+    for (const [back] of list.slice(0, i + 1)) { ops.delete(back); disk.del(OP + back); }
+    diskOk = was; render(); return false;
+  }
+  render(); flushAll(); return true;
+}
+let paintTimer = 0;
+function repaint() { /* while many changes are on their way, redraw now and then instead of after each one */
+  if (ops.size <= 20) return render();
+  paintTimer ||= setTimeout(() => { paintTimer = 0; render(); }, 200);
 }
 async function flush(id) {
   const o = ops.get(id);
@@ -456,9 +488,12 @@ async function flush(id) {
   } catch (err) { trouble(err); }
   busy.delete(id);
   if (ops.has(id) && ops.get(id) !== o) flush(id);
-  render();
+  repaint();
 }
-const flushAll = () => { for (const id of ops.keys()) flush(id); };
+function flushAll() { /* a few at a time, so a big import does not flood the connection */
+  const ids = [...ops.keys()], lane = async () => { while (ids.length) await flush(ids.shift()); };
+  for (let i = 0; i < 6; i++) lane();
+}
 function trouble(err) {
   const c = err && err.code;
   problem = c === 'invalid_argument' ? 'This account cannot save here, so new entries stay on this device.'
@@ -487,7 +522,7 @@ async function connect() {
       cloud.clear();
       for (const d of snap.docs) { const e = clean(d.data()); if (e) cloud.set(d.id, e); }
       if (!snap.metadata.fromCache) { settle(); loaded = true; } else if (snap.docs.length) loaded = true;
-      render();
+      repaint();
     }, () => { settle(); mode = 'lost'; loaded = true; render(); });
     lookRef.onSnapshot(snap => {
       if (snap.exists && !lookDirty) { look = tidyLook(snap.data()); disk.set(LOOKS, look); applyLook(); }
@@ -681,8 +716,9 @@ function openSheet(type, entry) {
   if (!sheet.open) sheet.showModal();
   $('what').focus();
 }
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 function log(type, words, at) {
-  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const id = newId();
   put(id, {type, text:words, at:at || Date.now()});
   tone(type); sheet.close();
   toast(`${KINDS[type].done}: ${words}`, () => put(id, null));
@@ -748,6 +784,106 @@ $('copy').addEventListener('click', async () => {
   const all = entries(); if (!all.length) return toast('Nothing to copy yet');
   try { await navigator.clipboard.writeText(all.map(e => `${stamp(e.at)}  ${KINDS[e.type].word}: ${e.text}`).join('\n')); toast('Journal copied'); } catch { toast('The browser blocked copying'); }
 });
+
+/* ---------- import: reads what Export as CSV and Copy as text produce ---------- */
+const WORDS = {filtered:'FILTER', amplified:'AMPLIFY', 'not interested':'FILTER', interested:'AMPLIFY'};
+function table(s, by) { /* CSV, including quoted cells */
+  const rows = [[]]; let cell = '', quoted = false;
+  const end = () => { rows.at(-1).push(cell); cell = ''; };
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (quoted) { if (c !== '"') cell += c; else if (s[i+1] === '"') { cell += c; i++; } else quoted = false; }
+    else if (c === '"' && !cell) quoted = true;
+    else if (c === by) end();
+    else if (c === '\n') { end(); rows.push([]); }
+    else if (c !== '\r') cell += c;
+  }
+  end();
+  return rows.filter(x => x.some(v => v.trim()));
+}
+const SLASHED = /^(\d\d?)([\/.-])(\d\d?)\2(\d{4}|\d\d),?\s+(\d\d?):(\d\d)(?::\d\d)?\s*(?:([ap])\.?m\.?)?$/i;
+function dayFirst(times) { /* a spreadsheet app may have rewritten the dates in its own style */
+  const m = times.map(t => SLASHED.exec(t)).filter(Boolean);
+  if (m.some(x => +x[1] > 12)) return true;
+  if (m.some(x => +x[3] > 12)) return false;
+  const p = new Intl.DateTimeFormat(navigator.language).formatToParts().map(x => x.type);
+  return p.indexOf('day') < p.indexOf('month');
+}
+function readTime(t, dmy) {
+  let y, mo, d, h, mi, m = /^(\d{4})-(\d\d?)-(\d\d?)[T ]+(\d\d?):(\d\d)(?::\d\d)?$/.exec(t);
+  if (m) [y, mo, d, h, mi] = m.slice(1).map(Number);
+  else if ((m = SLASHED.exec(t))) {
+    [mo, d] = dmy ? [+m[3], +m[1]] : [+m[1], +m[3]];
+    y = +m[4] + (m[4].length === 2 ? 2000 : 0); h = +m[5]; mi = +m[6];
+    if (m[7]) { if (h < 1 || h > 12) return NaN; h = h % 12 + (/p/i.test(m[7]) ? 12 : 0); }
+  } else return NaN;
+  const x = new Date(y, mo - 1, d, h, mi);
+  return x.getFullYear() === y && x.getMonth() === mo - 1 && x.getDate() === d && h < 24 && mi < 60 ? x.getTime() : NaN;
+}
+function readJournal(raw) {
+  const s = raw.replace(/^\ufeff/, '').trim(), head = /^"?when"?([,;\t])"?type"?\1"?what"?/i.exec(s);
+  let bad = 0, rows;
+  if (head) rows = table(s, head[1]).slice(1).map(c => [c[0], c[1], (c[2] || '').replace(/^'(?=[=+\-@\t\r])/, '')]);
+  else rows = s.split(/\r?\n/).filter(l => l.trim()).map(l => /^\s*(\d{4}-\d\d-\d\d \d\d:\d\d)\s+(\w+):\s*(.+)$/.exec(l)?.slice(1) || []);
+  rows = rows.map(c => c.map(v => String(v ?? '').trim()));
+  const dmy = dayFirst(rows.map(c => c[0] || '')), found = [];
+  for (const [when, type, text] of rows) {
+    const e = {type:WORDS[(type || '').toLowerCase()], text, at:readTime(when || '', dmy)};
+    if (text && clean(e)) found.push(e); else bad++;
+  }
+  /* Files hold minutes only: keep the order of entries that share one. */
+  const up = found.length > 1 && found[0].at < found.at(-1).at;
+  found.forEach((e, i) => { e.at += Math.min(59999, up ? i : found.length - 1 - i); });
+  return {found, bad};
+}
+const same = e => [e.type, toInput(e.at), e.text.trim()].join('\n');
+function onlyNew(found) {
+  const have = new Map(); for (const e of entries()) have.set(same(e), (have.get(same(e)) || 0) + 1);
+  return found.filter(e => { const n = have.get(same(e)) || 0; have.set(same(e), n - 1); return n < 1; });
+}
+const importer = $('import'), many = n => `${n.toLocaleString(loc)} ${n === 1 ? 'entry' : 'entries'}`;
+let incoming = [];
+function preview(raw, trouble) {
+  const {found, bad} = raw ? readJournal(raw) : {found:[], bad:0}, fresh = onlyNew(found), old = found.length - fresh.length;
+  incoming = found;
+  let say = trouble || '';
+  if (!say && raw && !found.length) say = 'No entries found here. Use a file from Export as CSV, or text from Copy as text.';
+  if (found.length) {
+    const t = found.map(e => e.at).sort((a, b) => a - b), o = {day:'numeric', month:'short', year:'numeric'}, a = fmt(t[0], o), z = fmt(t.at(-1), o);
+    say = `Found ${many(found.length)}, ${a === z ? `from ${a}` : `${a} to ${z}`}.` + (!fresh.length ? ' All of them are already in your journal.' : old ? ` ${old.toLocaleString(loc)} already in your journal.` : '')
+      + (bad ? ` ${bad.toLocaleString(loc)} ${bad === 1 ? 'line' : 'lines'} could not be read.` : '');
+  }
+  $('import-say').textContent = say;
+  $('import-go').disabled = !fresh.length; $('import-go').textContent = fresh.length ? `Add ${many(fresh.length)}` : 'Add entries';
+}
+$('bring').addEventListener('click', () => {
+  if (!loaded) return toast('Your journal is still loading. Try again in a moment.');
+  if (mode === 'lost') return toast('Your journal did not load fully. Reload the page, then import.');
+  $('import-form').reset(); preview(''); importer.showModal();
+});
+$('import-pick').addEventListener('click', () => $('import-file').click());
+$('import-file').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  $('import-text').value = '';
+  if (f.size > 5e6) preview('', 'That file is too big to be a journal export.');
+  else try {
+    const b = await f.arrayBuffer(), [x, y] = new Uint8Array(b);
+    if (x === 0x50 && y === 0x4B) preview('', 'That is a spreadsheet file. Save it as CSV first, then choose it again.');
+    else { let s; try { s = new TextDecoder('utf-8', {fatal:true}).decode(b); } catch { s = new TextDecoder('windows-1252').decode(b); } preview(s || ' '); }
+  } catch { preview('', 'That file could not be opened. Try again, or paste the text instead.'); }
+  e.target.value = ''; /* so the same file can be chosen again */
+});
+$('import-text').addEventListener('input', e => preview(e.target.value));
+for (const id of ['import-x', 'import-no']) $(id).addEventListener('click', () => importer.close());
+importer.addEventListener('click', e => { if (e.target === importer) importer.close(); });
+$('import-form').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const list = onlyNew(incoming).map(e => [newId(), e]); if (!list.length) return;
+  if (!putAll(list)) { $('import-say').textContent = 'There is not enough room on this device for all of these, so nothing was added.'; return; }
+  importer.close(); incoming = [];
+  toast(`${many(list.length)} added`, () => putAll(list.map(([id]) => [id, null])));
+});
+
 addEventListener('claude:export', e => e.detail.setRows('#list', entries().map(x => ({When:stamp(x.at), Type:KINDS[x.type].word, What:x.text}))));
 
 /* ---------- start ---------- */
@@ -784,6 +920,7 @@ const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' &&
 const android = /Android/.test(ua), phone = ios || android;
 const insideApp = /FBAN|FBAV|Instagram|TikTok|musical_ly|Snapchat|LinkedInApp|Twitter|Line\/|GSA\//.test(ua) || (ios && !/Safari\//.test(ua)) || /; wv\)/.test(ua);
 const pic = n => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+const logged = () => { try { return Object.keys(localStorage).some(k => k.startsWith('algorithm.op.')); } catch { return false; } };
 let ask = null; /* the browser's own one-tap prompt, on Android browsers that offer it */
 
 function draw() {
@@ -797,7 +934,8 @@ function draw() {
   } else if (ios) {
     steps = [['share', /CriOS|FxiOS|EdgiOS/.test(ua) ? 'Tap <b>Share</b> beside the address bar.' : 'Tap <b>Share</b>. If you do not see it, open the menu beside the address bar first.'],
       ['plusbox', 'Scroll down and tap <b>Add to Home Screen</b>.'], ['tick', 'Leave <b>Open as Web App</b> on if you see it, then tap <b>Add</b>.']];
-    note = 'Then open it from your home screen and log there. Anything you log in the browser stays in the browser.';
+    note = logged() ? 'Then open it from your home screen and log there. To bring what you logged here, use Copy as text in Studio, then Import in the new app.'
+      : 'Then open it from your home screen and log there. Anything you log in the browser stays in the browser.';
   } else {
     steps = [['dots', 'Open your browser’s menu, usually three dots at the top right.'], ['plusbox', 'Tap <b>Add to Home screen</b> or <b>Install app</b>.'], ['tick', 'Confirm, then open it from your home screen.']];
   }
