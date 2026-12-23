@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Algorithm</title>
+<meta name="description" content="A small journal for what you let in and what you leave alone. No account needed.">
+<meta property="og:title" content="The Algorithm"><meta property="og:description" content="A small journal for what you let in and what you leave alone. No account needed.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FDFBF7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1B1714" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="The Algorithm">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#FDFBF7,#1B1714); --surface:light-dark(#FFFFFF,#26211E); --sunk:light-dark(#F3EFEA,#322C28);
+  --ink:light-dark(#1C1917,#F5F0EB); --muted:light-dark(#6B645E,#B8AEA5); --line:light-dark(#E6DFD6,#40382F);
+  --strong:light-dark(#292524,#F5F0EB); --on-strong:light-dark(#FFFFFF,#1C1917);
+  --serif:"Playfair Display",Georgia,serif; --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:28px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* Palettes. f = filter, a = amplify; -c is the chart fill, -s the solid button. */
+[data-palette=rose]{
+  --f:light-dark(#BE123C,#FFA3B5); --f-bg:light-dark(#FFE9EC,#3D1B24); --f-line:light-dark(#FBC4CD,#6E2C3C); --f-c:light-dark(#BE123C,#D62F56); --f-s:#BE123C; --f-on:#fff;
+  --a:light-dark(#046C4E,#86E0BD); --a-bg:light-dark(#DFF8EC,#12342B); --a-line:light-dark(#9FE5C6,#225C4B); --a-c:light-dark(#0B9F73,#27B084); --a-s:#047857; --a-on:#fff}
+[data-palette=terracotta]{
+  --f:light-dark(#9A3412,#FDBA8C); --f-bg:light-dark(#FFEBD6,#3B2215); --f-line:light-dark(#FBC58F,#70401F); --f-c:light-dark(#C2410C,#E0662F); --f-s:#B93C0A; --f-on:#fff;
+  --a:light-dark(#0F5F59,#86E3D7); --a-bg:light-dark(#D3F7F0,#11332F); --a-line:light-dark(#93E5D8,#205E57); --a-c:light-dark(#0D9488,#1A9E93); --a-s:#0F766E; --a-on:#fff}
+[data-palette=slate]{
+  --f:light-dark(#475569,#CBD5E1); --f-bg:light-dark(#F1F4F8,#2B2E34); --f-line:light-dark(#CBD5E1,#4C535F); --f-c:light-dark(#64748B,#7C8799); --f-s:#475569; --f-on:#fff;
+  --a:light-dark(#0F172A,#F1F5F9); --a-bg:light-dark(#DDE4EE,#404856); --a-line:light-dark(#94A3B8,#6B7789); --a-c:light-dark(#0F172A,#E2E8F0); --a-s:light-dark(#0F172A,#E2E8F0); --a-on:light-dark(#fff,#0F172A)}
+
+*{box-sizing:border-box;min-width:0}
+@media(min-width:761px){html{scrollbar-gutter:stable}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,46px)}
+h2{font-size:22px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+svg.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.muted{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Frame */
+.top,main{width:100%;max-width:1120px;margin-inline:auto;padding-inline:20px}
+.top{display:flex;align-items:center;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px/1 var(--serif);margin-right:auto;white-space:nowrap}
+.brand>span{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:light-dark(#3B3632,#4A423B);color:#FDE9C8}
+.plat{display:flex;align-items:center;gap:6px}
+nav{display:flex;gap:4px;background:var(--sunk);padding:5px;border-radius:18px}
+nav a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:13px;color:var(--muted);font-weight:600;font-size:15px;text-decoration:none}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgb(28 25 23/.12)}
+main{padding-block:20px 48px}
+@media(max-width:760px){
+  .top{min-height:60px}
+  main{padding-block:8px calc(108px + env(safe-area-inset-bottom))}
+  nav{position:fixed;z-index:5;inset:auto 0 0;border-radius:0;gap:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+  nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:54px;padding:0;font-size:13px}
+  nav a[aria-current]{background:none;box-shadow:none}
+  nav a[aria-current] svg{stroke-width:2.6}
+}
+
+/* The widget: the two buttons everything else hangs off */
+.widget{border-radius:var(--r);padding:20px;border:1px solid var(--line);background:var(--surface)}
+[data-card=cream] .widget{background:light-dark(#FFFEFB,#2A2420);box-shadow:0 18px 40px -18px rgb(28 25 23/.22)}
+[data-card=paper] .widget{background:light-dark(#F5F2EC,#231F1B)}
+[data-card=glow] .widget{background:linear-gradient(135deg,light-dark(#FFFFFF,#332C27),light-dark(#EFE8DC,#211C19));box-shadow:0 18px 44px -14px color-mix(in srgb,var(--a-c) 26%,transparent)}
+[data-card=white] .widget{background:light-dark(#FFFFFF,#2C2723);border-color:light-dark(#D9D1C7,#54493F)}
+.widget blockquote{margin:0 0 16px;text-wrap:balance;text-align:center;font:italic 500 17px/1.4 var(--serif);color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tap{display:grid;grid-template-rows:1fr 1fr;justify-items:center;gap:14px;min-height:clamp(210px,36vh,330px);padding:16px 8px;border:1px solid;border-radius:max(8px,calc(var(--r) - 10px));text-align:center;transition:transform .15s}
+.tap:active{transform:scale(.97)}
+.tap svg.i{width:clamp(56px,13vw,84px);height:clamp(56px,13vw,84px);stroke-width:1.5;align-self:end}
+.tap span{display:grid;gap:5px;align-content:start}
+.tap b{font:700 clamp(20px,4.4vw,27px)/1.1 var(--serif)}
+.tap small{font-size:15px}
+.f{color:var(--f);background:var(--f-bg);border-color:var(--f-line)}
+.a{color:var(--a);background:var(--a-bg);border-color:var(--a-line)}
+[data-symbol=text] .tap svg.i{display:none}
+[data-symbol=text] .tap{grid-template-rows:1fr}
+[data-symbol=text] .tap span{align-self:center}
+[data-symbol=text] .tap b{font-size:clamp(25px,6vw,36px)}
+[data-symbol=cross] .s-shield,[data-symbol=shield] .s-cross{display:none!important}
+.last{margin-top:14px;font-size:14px;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Views */
+.head{margin-bottom:22px}
+.head p{color:var(--muted);margin-top:6px;max-width:60ch}
+.two{display:grid;gap:28px}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px;align-items:start}}
+.date{font-weight:600;color:var(--muted);margin-bottom:4px}
+.note{display:flex;gap:10px;align-items:center;background:var(--sunk);border-radius:14px;padding:12px 16px;font-size:15px;margin-bottom:18px}
+.side h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}
+.side h2 a{font:600 15px var(--sans);color:var(--ink);padding:10px 0}
+.empty{border:1.5px dashed var(--line);border-radius:20px;padding:26px 22px;color:var(--muted);margin-top:10px}
+.empty b{display:block;color:var(--ink);font:700 19px/1.25 var(--serif);margin-bottom:6px}
+
+/* Entries */
+.day{font:700 18px var(--serif);margin:26px 0 2px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.day span{font:500 14px var(--sans);color:var(--muted)}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;border-width:1px;border-style:solid;flex:none}
+.mark svg.i{width:19px;height:19px}
+.row p{flex:1;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+.row p small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+.ico{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--muted);flex:none}
+.ico:hover:not(:disabled){background:var(--sunk);color:var(--ink)}
+.ico:disabled{opacity:.35;cursor:default}
+.row .ico+.ico{margin-left:-12px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.search{flex:1 1 240px;position:relative}
+.search svg{position:absolute;left:14px;top:14px;color:var(--muted);pointer-events:none}
+.field{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:10px 14px;font-size:16px}
+.search .field{padding-left:44px}
+.field::placeholder{color:var(--muted);opacity:1}
+.seg{display:flex;background:var(--sunk);border-radius:14px;padding:4px}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 15px;border-radius:11px;font-weight:600;font-size:15px;color:var(--muted);cursor:pointer}
+.seg input,.opt input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.seg label:has(:checked){background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgb(28 25 23/.12)}
+.seg label:has(:focus-visible),.opt:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-weight:600}
+.btn:hover{border-color:var(--muted)}
+.btn.f-s{background:var(--f-s);color:var(--f-on);border-color:transparent}
+.btn.a-s{background:var(--a-s);color:var(--a-on);border-color:transparent}
+
+/* Insights */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--line);margin-bottom:34px}
+.stats div{padding:18px 16px 18px 0}
+.stats dt{font-weight:600;font-size:15px}
+.stats dd{margin:0;font:700 clamp(38px,8vw,56px)/1.05 var(--serif)}
+.stats dd small{font:500 14px/1.4 var(--sans);display:block;color:var(--muted);margin-top:4px}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.week{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.week h2{margin-right:auto}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:8px 0 14px}
+.keys span{display:flex;align-items:center;gap:8px}
+.keys i{width:12px;height:12px;border-radius:4px}
+.chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.col{display:grid;grid-template-rows:124px 1px 124px auto;justify-items:center;border:0;background:none;padding:0;border-radius:12px;position:relative}
+.col:hover,.col[aria-pressed=true]{background:var(--sunk)}
+.col::before{content:"";grid-area:2/1;width:100%;height:1px;background:var(--muted)}
+.up,.dn{grid-column:1;width:min(24px,56%);display:flex;flex-direction:column;align-items:center;position:relative}
+.up{grid-row:1;align-self:end;background:var(--a-c);border-radius:4px 4px 0 0}
+.dn{grid-row:3;align-self:start;background:var(--f-c);border-radius:0 0 4px 4px}
+.up em,.dn em{position:absolute;font:600 14px/1 var(--sans)}
+.up em{bottom:calc(100% + 5px)}
+.dn em{top:calc(100% + 5px)}
+.col u{grid-area:4/1;text-decoration:none;font-size:14px;color:var(--muted);padding:8px 0}
+.col.now u{color:var(--ink);font-weight:700}
+.read{min-height:1.6em;margin-top:10px;font-weight:500}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;font-size:15px}
+summary::before{content:"+";width:1.2em;font-size:19px}
+details[open] summary::before{content:"−"}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+.mind{background:var(--sunk);border-radius:24px;padding:26px}
+.mind p{margin-top:12px}
+.mind blockquote{margin:20px 0 0;font:italic 500 20px/1.4 var(--serif)}
+
+/* Studio */
+fieldset{border:0;margin:0 0 26px;padding:0}
+legend,.lab{font:700 19px var(--serif);padding:0;margin-bottom:10px;display:flex;justify-content:space-between;width:100%}
+.lab output{font:600 15px var(--sans);color:var(--muted)}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
+.opt{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-weight:600;font-size:15px;line-height:1.25}
+.opt:has(:checked){border-color:var(--strong);box-shadow:inset 0 0 0 1px var(--strong)}
+.opt i{width:18px;height:18px;border-radius:50%;flex:none}
+.opt i+i{margin-left:-15px}
+input[type=range]{width:100%;height:44px;accent-color:var(--strong);cursor:pointer}
+.switch{display:flex;align-items:center;gap:14px;min-height:52px;font-weight:600;cursor:pointer}
+.switch input{width:24px;height:24px;accent-color:var(--strong);margin:0}
+.preview{pointer-events:none}
+.preview .tap{min-height:170px}
+.preview .tap svg.i{width:52px;height:52px}
+.preview .tap b{font-size:19px}
+[data-symbol=text] .preview .tap b{font-size:24px}
+@media(min-width:900px){.sticky{position:sticky;top:20px}}
+@media(max-width:899px){.sticky{order:-1}}
+.data{border-top:1px solid var(--line);padding-top:24px}
+.data p{margin-bottom:14px;color:var(--muted)}
+
+/* Sheet */
+dialog{width:min(100%,480px);max-width:none;border:0;padding:0;background:var(--surface);color:var(--ink);border-radius:26px;box-shadow:0 30px 80px rgb(0 0 0/.35)}
+dialog::backdrop{background:rgb(28 25 23/.5)}
+dialog form{padding:22px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sh h2{flex:1}
+.sh .ico{margin:-6px -8px -6px 0}
+form>label,.fl{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:14px;border-width:1px;border-style:solid;font-weight:600;font-size:15px;text-align:left;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
+.gap{margin-top:18px}
+.link{background:none;border:0;padding:0;min-height:44px;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.act{display:flex;gap:10px;margin-top:20px}
+.act .btn:last-child{flex:1}
+@media(max-width:600px){dialog{margin:auto auto 0;width:100%;border-radius:26px 26px 0 0}dialog form{padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
+
+/* Toast */
+#toast{position:fixed;z-index:9;left:50%;translate:-50% 0;bottom:28px;width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:14px;background:var(--strong);color:var(--on-strong);border-radius:16px;padding:6px 8px 6px 18px;font-weight:500;font-size:15px;min-height:54px;box-shadow:0 14px 40px rgb(0 0 0/.28)}
+#toast span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#toast button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:color-mix(in srgb,var(--on-strong) 16%,transparent);color:inherit;font-weight:700}
+@media(max-width:760px){#toast{bottom:calc(84px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:rise .22s ease-out}#toast{animation:rise .2s ease-out}@keyframes rise{from{transform:translateY(18px);opacity:0}}}
+@font-face{font-family:"Playfair Display";font-weight:400 900;font-display:swap;src:url(fonts/playfair.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/playfair-italic.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url(fonts/jakarta.woff2) format("woff2")}
+.top,main{padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}
+.top{padding-top:env(safe-area-inset-top)}
+.beta{font:600 13px/1 var(--sans);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+#install{margin-bottom:22px;background:var(--sunk);border-radius:20px;padding:16px 18px}
+#install h2{display:block;font-size:19px;margin-bottom:6px}
+#install p{color:var(--muted);font-size:15px}
+#install .tools{margin-top:6px}
+</style>
+</head>
+<body data-palette="rose" data-card="cream" data-symbol="cross">
+
+<svg hidden>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.500 3c-1.800 0-3 .5-4.500 2-1.500-1.500-2.700-2-4.500-2A5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4 3 5.500l7 7Z"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.500c2 1.700 4.700 2.700 8 2.800V13c0 4.500-3.200 7.200-8 8.800C7.200 20.200 4 17.500 4 13V5.300c3.300-.1 6-1.100 8-2.800Z"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3c.9 5.200 3.800 8.100 9 9-5.200.9-8.100 3.800-9 9-.9-5.200-3.800-8.100-9-9 5.200-.9 8.100-3.800 9-9Z"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.800 6.100C15.500 5 17 4.500 19 2c1 2 2 4.200 2 8 0 5.500-4.800 10-10 10ZM2 21c0-3 1.900-5.400 5.100-6 2.400-.5 4.900-2 5.900-3"/></symbol>
+  <symbol id="house" viewBox="0 0 24 24"><path d="M3 10.500 12 3l9 7.500V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3Z"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol>
+  <symbol id="slide" viewBox="0 0 24 24"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1L5 6M10 11v6M14 11v6"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="M17 3a2.800 2.800 0 1 1 4 4L7.500 20.500 2 22l1.500-5.500Z"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand"><span><svg class="i"><use href="#leaf"/></svg></span>The Algorithm <small class="beta">Beta</small></div>
+  <nav aria-label="Main">
+    <a href="#home"><svg class="i"><use href="#house"/></svg>Home</a>
+    <a href="#journal"><svg class="i"><use href="#book"/></svg>Journal</a>
+    <a href="#insights"><svg class="i"><use href="#bars"/></svg>Insights</a>
+    <a href="#studio"><svg class="i"><use href="#slide"/></svg>Studio</a>
+  </nav>
+</header>
+
+<main>
+  <div id="note" class="note" role="status" hidden></div>
+
+  <section id="v-home">
+    <div id="install" hidden><h2>Add it to your home screen</h2><p id="install-how"></p><div class="tools"><button class="btn" id="install-add" hidden>Add it</button><button class="link" id="install-no">Not now</button></div></div>
+    <div class="two">
+      <div>
+        <div class="head"><p class="date" id="date"></p><h1>What just landed in your feed?</h1></div>
+        <div class="widget">
+          <blockquote>Filter external noise. Gently amplify focus.</blockquote>
+          <div class="pair">
+            <button class="tap f" id="log-filter" data-log="FILTER"><svg class="i s-cross"><use href="#cross"/></svg><svg class="i s-shield"><use href="#shield"/></svg><span><b>Not interested</b><small>Filter it out</small></span></button>
+            <button class="tap a" id="log-amplify" data-log="AMPLIFY"><svg class="i s-cross"><use href="#heart"/></svg><svg class="i s-shield"><use href="#spark"/></svg><span><b>Interested</b><small>Amplify it</small></span></button>
+          </div>
+          <p class="last" id="last"></p>
+        </div>
+      </div>
+      <div class="side"><h2>Today <a href="#journal">Open journal</a></h2><p class="muted" id="tally"></p><div id="today"></div></div>
+    </div>
+  </section>
+
+  <section id="v-journal" hidden>
+    <div class="head"><h1>Journal</h1><p>Everything you have filtered and amplified.</p></div>
+    <div class="tools">
+      <div class="search"><svg class="i"><use href="#find"/></svg><label class="sr" for="search">Search journal</label><input class="field" id="search" type="search" placeholder="Search journal" autocomplete="off"></div>
+      <div class="seg" role="radiogroup" aria-label="Show" id="show">
+        <label><input type="radio" name="show" value="ALL" checked>All</label>
+        <label><input type="radio" name="show" value="FILTER">Filtered</label>
+        <label><input type="radio" name="show" value="AMPLIFY">Amplified</label>
+      </div>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section id="v-insights" hidden>
+    <div class="head"><h1>Insights</h1><p>What you let in, and what you left alone.</p></div>
+    <dl class="stats" id="stats"></dl>
+    <div class="two">
+      <div>
+        <div class="week"><h2 id="wk"></h2><button class="ico" id="wprev" aria-label="Previous week"><svg class="i"><use href="#prev"/></svg></button><button class="ico" id="wnext" aria-label="Next week"><svg class="i"><use href="#next"/></svg></button></div>
+        <div class="keys"><span><i style="background:var(--a-c)"></i>Amplified, above the line</span><span><i style="background:var(--f-c)"></i>Filtered, below the line</span></div>
+        <div class="chart" id="chart"></div>
+        <p class="read" id="read" aria-live="polite"></p>
+        <details><summary>Show as a table</summary><table><thead><tr><th>Day</th><th>Amplified</th><th>Filtered</th></tr></thead><tbody id="wtable"></tbody></table></details>
+      </div>
+      <aside class="mind">
+        <h2>The curation mindset</h2>
+        <p>When someone hands you unwanted treats, stressful energy or a draining obligation, skip the internal debate. Treat it like a piece of media landing on your screen.</p>
+        <blockquote>What you engage with or debate against expands in your awareness. Tap Not interested to starve it of attention.</blockquote>
+      </aside>
+    </div>
+  </section>
+
+  <section id="v-studio" hidden>
+    <div class="head"><h1>Aesthetic studio</h1><p>Changes apply right away and are remembered.</p></div>
+    <div class="two">
+      <div>
+        <fieldset><legend>Palette</legend><div class="opts" data-set="palette">
+          <label class="opt"><input type="radio" name="palette" value="rose"><i style="background:#BE123C"></i><i style="background:#0B9F73"></i>Rose and emerald</label>
+          <label class="opt"><input type="radio" name="palette" value="terracotta"><i style="background:#C2410C"></i><i style="background:#0D9488"></i>Terracotta and teal</label>
+          <label class="opt"><input type="radio" name="palette" value="slate"><i style="background:#94A3B8"></i><i style="background:#0F172A"></i>Monochrome slate</label>
+        </div></fieldset>
+        <fieldset><legend>Card style</legend><div class="opts" data-set="card">
+          <label class="opt"><input type="radio" name="card" value="cream">Warm cream</label>
+          <label class="opt"><input type="radio" name="card" value="paper">Soft paper</label>
+          <label class="opt"><input type="radio" name="card" value="glow">Editorial glow</label>
+          <label class="opt"><input type="radio" name="card" value="white">Clean white</label>
+        </div></fieldset>
+        <fieldset><legend>Button symbol</legend><div class="opts" data-set="symbol">
+          <label class="opt"><input type="radio" name="symbol" value="cross"><svg class="i"><use href="#cross"/></svg><svg class="i"><use href="#heart"/></svg><span class="sr">Cross and heart</span></label>
+          <label class="opt"><input type="radio" name="symbol" value="shield"><svg class="i"><use href="#shield"/></svg><svg class="i"><use href="#spark"/></svg><span class="sr">Shield and sparkle</span></label>
+          <label class="opt"><input type="radio" name="symbol" value="text">Text only</label>
+        </div></fieldset>
+        <label class="lab" for="radius">Corner roundness <output id="rval"></output></label>
+        <input type="range" id="radius" min="12" max="40">
+        <label class="switch"><input type="checkbox" id="sound">Play a soft tone when I log something</label>
+        <div class="data"><h2 style="margin-bottom:8px">Your journal</h2><p id="where"></p><div class="tools"><button class="btn" id="csv">Export as CSV</button><button class="btn" id="copy">Copy as text</button></div></div>
+      </div>
+      <div class="sticky"><div class="widget preview" aria-hidden="true" id="preview"></div></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="sheet" aria-labelledby="sh-title">
+  <form id="form" autocomplete="off">
+    <div class="sh"><span class="mark" id="sh-mark"></span><h2 id="sh-title"></h2><button type="button" class="ico" id="close" aria-label="Close"><svg class="i"><use href="#cross"/></svg></button></div>
+    <div id="kind-box" hidden style="margin-bottom:18px"><div class="seg" role="radiogroup" aria-label="Type" style="width:max-content">
+      <label><input type="radio" name="kind" value="FILTER">Filtered</label><label><input type="radio" name="kind" value="AMPLIFY">Amplified</label></div></div>
+    <label for="what" id="what-label"></label>
+    <input class="field" id="what" maxlength="200" required enterkeyhint="done">
+    <div id="chips-box" class="gap"><p class="fl" id="chips-label"></p><div class="chips" id="chips"></div></div>
+    <div id="when-box" class="gap" hidden><label class="fl" for="when">When</label><input class="field" type="datetime-local" id="when"></div>
+    <button type="button" class="link" id="when-btn">Log it for an earlier time</button>
+    <div class="act"><button type="button" class="btn" id="cancel">Cancel</button><button class="btn" id="save"></button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" hidden><span id="toast-t"></span><button id="undo">Undo</button></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon = n => `<svg class="i"><use href="#${n}"/></svg>`;
+const KINDS = {
+  FILTER:  {cls:'f', title:'Not interested', ask:'What are you filtering out?', hint:'Someone handing me office cookies', save:'Filter it out', done:'Filtered out', word:'Filtered',
+            ideas:['Office birthday cookies','Workplace gossip','A draining favor']},
+  AMPLIFY: {cls:'a', title:'Interested', ask:'What are you amplifying?', hint:'Fresh herbal tea in the afternoon slump', save:'Amplify it', done:'Amplified', word:'Amplified',
+            ideas:['Fresh herbal tea','A kind message','A walk outside']},
+};
+const LOOK = {palette:['rose','terracotta','slate'], card:['cream','paper','glow','white'], symbol:['cross','shield','text']};
+const DEFAULTS = {palette:'rose', card:'cream', symbol:'cross', radius:28, sound:true};
+const VIEWS = ['home','journal','insights','studio'];
+const loc = (navigator.language || 'en').startsWith('en') ? navigator.language : 'en';
+
+/* ---------- dates, always local ---------- */
+const day0 = t => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const key = t => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`; };
+const fmt = (t, o) => new Date(t).toLocaleDateString(loc, o);
+const clock = t => new Date(t).toLocaleTimeString(loc, {hour:'numeric', minute:'2-digit'});
+const monday = t => { const d = day0(t); return addDays(d, -((d.getDay() + 6) % 7)); };
+function dayName(t) {
+  const now = new Date();
+  if (key(t) === key(now)) return 'Today';
+  if (key(t) === key(addDays(now, -1))) return 'Yesterday';
+  return fmt(t, {weekday:'long', day:'numeric', month:'long', ...(new Date(t).getFullYear() !== now.getFullYear() && {year:'numeric'})});
+}
+const toInput = t => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+/* ---------- storage ----------
+   Every change is first written to this device as a pending op, then sent to the
+   person's private part of the artifact database. Without a database (signed out,
+   or the file opened on its own) the pending ops simply are the journal. */
+const disk = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+  keys() { try { return Object.keys(localStorage); } catch { return []; } },
+};
+const OP = 'algorithm.op.', LOOKS = 'algorithm.look';
+const cloud = new Map(), ops = new Map(), busy = new Set();
+let mode = 'connecting', loaded = false, slow = false, problem = '', diskOk = true;
+let uid = null, col = null, lookRef = null, downloads = null, retryIn = 4000, retryTimer = 0;
+
+const clean = e => e && KINDS[e.type] && typeof e.text === 'string' && Number.isFinite(e.at) ? {type:e.type, text:e.text, at:e.at} : null;
+for (const k of disk.keys()) if (k.startsWith(OP)) { const o = disk.get(k); if (o && (o.e === null || clean(o.e))) ops.set(k.slice(OP.length), {e:clean(o.e), u:o.u || null}); }
+
+const mine = o => !o.u || !uid || o.u === uid;
+function entries() {
+  const m = new Map(cloud);
+  for (const [id, o] of ops) if (mine(o)) o.e ? m.set(id, o.e) : m.delete(id);
+  return [...m].map(([id, e]) => ({id, ...e})).sort((a, b) => b.at - a.at);
+}
+function put(id, e) {
+  if (!e && mode === 'local' && !cloud.has(id)) { ops.delete(id); disk.del(OP + id); }
+  else { const o = {e, u:uid}; ops.set(id, o); diskOk = disk.set(OP + id, o); }
+  render(); flush(id);
+}
+async function flush(id) {
+  const o = ops.get(id);
+  if (mode !== 'cloud' || !o || busy.has(id) || !mine(o)) return;
+  busy.add(id);
+  try {
+    if (o.e) await col.doc(id).set(o.e); else await col.doc(id).delete();
+    if (ops.get(id) === o) { ops.delete(id); disk.del(OP + id); o.e ? cloud.set(id, o.e) : cloud.delete(id); }
+    problem = ''; retryIn = 4000;
+  } catch (err) { trouble(err); }
+  busy.delete(id);
+  if (ops.has(id) && ops.get(id) !== o) flush(id);
+  render();
+}
+const flushAll = () => { for (const id of ops.keys()) flush(id); };
+function trouble(err) {
+  const c = err && err.code;
+  problem = c === 'invalid_argument' ? 'This account cannot save here, so new entries stay on this device.'
+    : c === 'quota_exceeded' ? 'Your saved journal is full. New entries stay on this device until you delete some older ones.'
+    : 'Some changes have not reached your account yet. They are kept on this device and will be sent again.';
+  if (c === 'invalid_argument' || c === 'quota_exceeded') return;
+  clearTimeout(retryTimer);
+  retryTimer = setTimeout(flushAll, retryIn);
+  retryIn = Math.min(retryIn * 2, 60000);
+}
+addEventListener('online', flushAll);
+
+async function connect() {
+  if (!window.claude?.use) { mode = 'local'; loaded = true; return render(); }
+  const timer = setTimeout(() => { slow = true; render(); }, 10000);
+  const settle = () => { clearTimeout(timer); slow = false; };
+  try {
+    claude.use('downloads').then(d => { downloads = d; $('csv').hidden = !d; }, () => { $('csv').hidden = true; });
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    uid = db && user ? await user.id() : null;
+    if (!uid) { settle(); mode = 'local'; loaded = true; return render(); }
+    col = db.collection(`data/users/${uid}/lists/entries`);
+    lookRef = db.doc(`data/users/${uid}/settings`);
+    mode = 'cloud';
+    col.onSnapshot(snap => {
+      cloud.clear();
+      for (const d of snap.docs) { const e = clean(d.data()); if (e) cloud.set(d.id, e); }
+      if (!snap.metadata.fromCache) { settle(); loaded = true; } else if (snap.docs.length) loaded = true;
+      render();
+    }, () => { settle(); mode = 'lost'; loaded = true; render(); });
+    lookRef.onSnapshot(snap => {
+      if (snap.exists && !lookDirty) { look = tidyLook(snap.data()); disk.set(LOOKS, look); applyLook(); }
+    }, () => {});
+    if (lookDirty) saveLook();
+    flushAll();
+  } catch { settle(); mode = 'local'; loaded = true; }
+  render();
+}
+
+/* ---------- look ---------- */
+const tidyLook = l => {
+  const o = {...DEFAULTS};
+  for (const k in LOOK) if (LOOK[k].includes(l?.[k])) o[k] = l[k];
+  if (l?.radius >= 12 && l.radius <= 40) o.radius = Math.round(l.radius);
+  if (typeof l?.sound === 'boolean') o.sound = l.sound;
+  return o;
+};
+let look = tidyLook(disk.get(LOOKS)), lookDirty = false, lookTimer = 0, lookBusy = false;
+function applyLook() {
+  for (const k in LOOK) {
+    document.body.dataset[k] = look[k];
+    const r = document.querySelector(`input[name=${k}][value=${look[k]}]`); if (r) r.checked = true;
+  }
+  document.body.style.setProperty('--r', look.radius + 'px');
+  if (document.activeElement !== $('radius')) $('radius').value = look.radius;
+  $('rval').textContent = look.radius + 'px';
+  $('sound').checked = look.sound;
+}
+function changeLook(k, v) {
+  look = {...look, [k]:v}; lookDirty = true;
+  disk.set(LOOKS, look); applyLook();
+  clearTimeout(lookTimer); lookTimer = setTimeout(saveLook, 600);
+}
+async function saveLook() {
+  if (!lookRef || lookBusy) return;
+  const sent = look; lookBusy = true;
+  try { await lookRef.set({...sent}); if (look === sent) lookDirty = false; } catch {}
+  lookBusy = false;
+  if (look !== sent) saveLook();
+}
+document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('change', e => changeLook(b.dataset.set, e.target.value)));
+$('radius').addEventListener('input', e => changeLook('radius', +e.target.value));
+$('sound').addEventListener('change', e => { changeLook('sound', e.target.checked); if (look.sound) tone('AMPLIFY'); });
+
+/* ---------- sound: the two tones from the prototype ---------- */
+let audio = null;
+function tone(type) {
+  try { navigator.vibrate?.(type === 'FILTER' ? [30] : [20, 20]); } catch {}
+  if (!look.sound) return;
+  try {
+    audio ||= new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume();
+    const [from, to, vol, len] = type === 'FILTER' ? [220, 110, .15, .2] : [440, 659.25, .2, .25];
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+    o.connect(g); g.connect(audio.destination);
+    o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + len);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.01, t + len);
+    o.start(); o.stop(t + len);
+  } catch {}
+}
+
+/* ---------- drawing ---------- */
+const drawn = new Map();
+const html = (id, s) => { if (drawn.get(id) !== s) { drawn.set(id, s); $(id).innerHTML = s; } };
+const text = (id, s) => { if ($(id).textContent !== s) $(id).textContent = s; };
+const markOf = type => { const s = look.symbol === 'shield' ? ['shield','spark'] : ['cross','heart']; return icon(type === 'FILTER' ? s[0] : s[1]); };
+const row = e => `<li class="row"><span class="mark ${KINDS[e.type].cls}">${markOf(e.type)}</span><p>${esc(e.text)}<small>${KINDS[e.type].word} at ${esc(clock(e.at))}</small></p>`
+  + `<button class="ico" data-edit="${esc(e.id)}" aria-label="Edit ${esc(e.text)}">${icon('pen')}</button><button class="ico" data-del="${esc(e.id)}" aria-label="Delete ${esc(e.text)}">${icon('bin')}</button></li>`;
+const n = (c, one, many) => `${c} ${c === 1 ? one : many}`;
+const split = l => { const f = l.filter(e => e.type === 'FILTER').length; return [f, l.length - f]; };
+
+let view = 'home', query = '', show = 'ALL', max = 100, week = 0, picked = '';
+const LOADING = '<p class="empty">Opening your journal.</p>';
+
+function render() {
+  const all = entries(), now = Date.now(), waiting = !loaded && !all.length;
+
+  const note = slow ? 'Your saved journal is taking a while to open. You can log new things now and they will be added to it.'
+    : mode === 'lost' ? 'The connection to your saved journal was lost. New entries stay on this device until you reopen the app.'
+    : problem || (!diskOk && mode !== 'cloud' ? 'This browser is not letting the app save anything, so entries will be gone when you close it.' : '');
+  $('note').hidden = !note; text('note', note);
+
+  /* home */
+  text('date', fmt(now, {weekday:'long', day:'numeric', month:'long'}));
+  const today = all.filter(e => key(e.at) === key(now)), [tf, ta] = split(today);
+  text('last', all.length ? `Last: ${all[0].text}` : 'Tap one. It takes a few seconds.');
+  text('tally', today.length ? `${tf} filtered, ${ta} amplified` : '');
+  html('today', waiting ? LOADING : today.length ? `<ul class="rows">${today.slice(0, 6).map(row).join('')}</ul>`
+    : '<div class="empty"><b>Nothing logged today</b>Next time something is handed to you, wanted or not, tap a button and name it. It will show up here.</div>');
+
+  /* journal */
+  const q = query.trim().toLowerCase();
+  const hits = all.filter(e => (show === 'ALL' || e.type === show) && (!q || e.text.toLowerCase().includes(q)));
+  const days = new Map();
+  for (const e of hits.slice(0, max)) { const k = key(e.at); days.has(k) ? days.get(k).push(e) : days.set(k, [e]); }
+  html('list', waiting ? LOADING
+    : !all.length ? '<div class="empty" style="margin-top:22px"><b>Your journal is empty</b>Log your first entry from Home.</div>'
+    : !hits.length ? '<div class="empty" style="margin-top:22px"><b>No matching entries</b>Try a different word, or switch back to All.</div>'
+    : [...days.values()].map(d => { const whole = hits.filter(e => key(e.at) === key(d[0].at)); return `<h2 class="day">${esc(dayName(d[0].at))}<span>${n(whole.length, 'entry', 'entries')}</span></h2><ul class="rows">${d.map(row).join('')}</ul>`; }).join('')
+      + (hits.length > max ? '<button class="btn gap" data-more>Show older entries</button>' : ''));
+
+  /* insights */
+  const [f, a] = split(all), have = new Set(all.map(e => key(e.at)));
+  let streak = 0, d = day0(now);
+  if (!have.has(key(d))) d = addDays(d, -1);
+  while (have.has(key(d))) { streak++; d = addDays(d, -1); }
+  html('stats', [
+    ['Algorithm ratio', all.length ? Math.round(a / all.length * 100) + '%' : '–', all.length ? 'of everything logged was amplified' : 'appears with your first entry'],
+    ['Filtered out', f, 'all time'], ['Amplified', a, 'all time'],
+    ['Streak', streak, streak === 1 ? 'day in a row' : 'days in a row'],
+  ].map(([t, v, s]) => `<div><dt>${t}</dt><dd>${v}<small>${s}</small></dd></div>`).join(''));
+
+  const start = addDays(monday(now), week * 7), end = addDays(start, 6);
+  const wk = Array.from({length:7}, (_, i) => { const t = addDays(start, i), [wf, wa] = split(all.filter(e => key(e.at) === key(t))); return {t, f:wf, a:wa}; });
+  const top = Math.max(1, ...wk.map(x => Math.max(x.f, x.a))), peakA = Math.max(...wk.map(x => x.a)), peakF = Math.max(...wk.map(x => x.f));
+  const short = {day:'numeric', month:'short'};
+  text('wk', week === 0 ? 'This week' : week === -1 ? 'Last week' : `${fmt(start, short)} to ${fmt(end, short)}`);
+  $('wnext').disabled = week >= 0;
+  $('wprev').disabled = !all.length || all[all.length - 1].at >= +start;
+  if (!wk.some(x => key(x.t) === picked)) picked = '';
+  const say = x => `${fmt(x.t, {weekday:'long', day:'numeric', month:'long'})}: ${x.a} amplified, ${x.f} filtered`;
+  const bar = (c, v, peak) => v ? `<span class="${c}" style="height:${v / top * 100}px">${v === peak ? `<em>${v}</em>` : ''}</span>` : '';
+  html('chart', wk.map(x => `<button class="col${key(x.t) === key(now) ? ' now' : ''}" data-day="${key(x.t)}" aria-pressed="${key(x.t) === picked}" aria-label="${esc(say(x))}">${bar('up', x.a, peakA)}${bar('dn', x.f, peakF)}<u>${esc(fmt(x.t, {weekday:'short'}))}</u></button>`).join(''));
+  const sel = wk.find(x => key(x.t) === picked), wa = wk.reduce((s, x) => s + x.a, 0), wf = wk.reduce((s, x) => s + x.f, 0);
+  text('read', sel ? say(sel) : wa + wf ? `${wa} amplified and ${wf} filtered in the week. Tap a day for its count.` : 'Nothing logged in this week.');
+  html('wtable', wk.map(x => `<tr><td>${esc(fmt(x.t, {weekday:'short', day:'numeric', month:'short'}))}</td><td>${x.a}</td><td>${x.f}</td></tr>`).join(''));
+
+  /* studio */
+  const pending = [...ops.values()].filter(mine).length;
+  text('where', mode === 'connecting' ? 'Connecting to your account.'
+    : mode === 'cloud' ? (pending ? `${n(pending, 'change is', 'changes are')} waiting to be saved to your account.` : `${n(all.length, 'entry', 'entries')} saved privately to your Claude account. Open this app on another device to see the same journal.`)
+    : `${n(all.length, 'entry', 'entries')} saved on this device only. There is no account, and nobody else can see them. Clearing your browser data deletes them, so export a copy now and then.`);
+}
+
+/* ---------- views ---------- */
+function go() {
+  const h = location.hash.slice(1);
+  view = VIEWS.includes(h) ? h : 'home';
+  for (const v of VIEWS) $('v-' + v).hidden = v !== view;
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', go);
+
+/* ---------- the log sheet, for new entries and edits ---------- */
+const sheet = $('sheet');
+let draft = null; /* {type, id} ; id only when editing */
+function paintSheet() {
+  const k = KINDS[draft.type], edit = !!draft.id;
+  $('sh-mark').className = 'mark ' + k.cls; $('sh-mark').innerHTML = markOf(draft.type);
+  $('sh-title').textContent = edit ? 'Edit entry' : k.title;
+  $('what-label').textContent = edit ? 'What was it?' : k.ask;
+  $('what').placeholder = k.hint;
+  $('save').className = `btn ${k.cls}-s`; $('save').textContent = edit ? 'Save changes' : k.save;
+  $('kind-box').hidden = !edit;
+  document.querySelector(`input[name=kind][value=${draft.type}]`).checked = true;
+  $('chips-box').hidden = edit;
+  if (edit) return;
+  const seen = new Map();
+  for (const e of entries()) if (e.type === draft.type) { const t = e.text.toLowerCase(), s = seen.get(t); s ? s.c++ : seen.set(t, {text:e.text, c:1, at:e.at}); }
+  const again = [...seen.values()].sort((x, y) => y.c - x.c || y.at - x.at).slice(0, 5).map(x => x.text);
+  $('chips-label').textContent = again.length ? 'Log again with one tap' : 'For example';
+  $('chips').innerHTML = (again.length ? again : k.ideas).map(t => `<button type="button" class="chip ${k.cls}" data-${again.length ? 'again' : 'idea'}="${esc(t)}">${esc(t)}</button>`).join('');
+}
+function openSheet(type, entry) {
+  draft = {type, id:entry?.id};
+  $('what').value = entry ? entry.text : '';
+  $('when').value = entry ? toInput(entry.at) : '';
+  $('when-box').hidden = !entry; $('when-btn').hidden = !!entry;
+  paintSheet();
+  if (!sheet.open) sheet.showModal();
+  $('what').focus();
+}
+function log(type, words, at) {
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  put(id, {type, text:words, at:at || Date.now()});
+  tone(type); sheet.close();
+  toast(`${KINDS[type].done}: ${words}`, () => put(id, null));
+}
+$('form').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const words = $('what').value.trim(); if (!words || !draft) { $('what').focus(); return; }
+  const typed = $('when').value ? new Date($('when').value).getTime() : 0;
+  if (!draft.id) return log(draft.type, words, typed);
+  const id = draft.id, old = entries().find(e => e.id === id);
+  const at = old && typed && toInput(old.at) === $('when').value ? old.at : typed || old?.at || Date.now();
+  put(id, {type:draft.type, text:words, at});
+  sheet.close();
+  toast('Entry updated', old && (() => put(id, clean(old))));
+});
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.again) log(draft.type, b.dataset.again, $('when').value ? new Date($('when').value).getTime() : 0);
+  else { $('what').value = b.dataset.idea; $('what').focus(); }
+});
+$('kind-box').addEventListener('change', e => { draft.type = e.target.value; paintSheet(); });
+$('when-btn').addEventListener('click', () => { $('when-box').hidden = false; $('when-btn').hidden = true; $('when').value = toInput(Date.now()); $('when').focus(); });
+for (const id of ['close', 'cancel']) $(id).addEventListener('click', () => sheet.close());
+sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+sheet.addEventListener('close', () => { draft = null; $('form').reset(); });
+
+/* ---------- toast ---------- */
+let toastTimer = 0, undo = null;
+function toast(msg, back) {
+  undo = back || null; $('toast').hidden = true; $('toast-t').textContent = msg; $('undo').hidden = !back;
+  requestAnimationFrame(() => { $('toast').hidden = false; });
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').hidden = true; }, 6000);
+}
+$('undo').addEventListener('click', () => { const u = undo; undo = null; $('toast').hidden = true; u?.(); });
+
+/* ---------- clicks, search, chart ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.log) openSheet(b.dataset.log);
+  else if (b.dataset.edit) { const x = entries().find(v => v.id === b.dataset.edit); if (x) openSheet(x.type, x); }
+  else if (b.dataset.del) { const x = entries().find(v => v.id === b.dataset.del); if (x) { put(x.id, null); toast('Entry deleted', () => put(x.id, clean(x))); } }
+  else if ('more' in b.dataset) { max += 100; render(); }
+  else if (b.dataset.day) { const k = b.dataset.day; picked = picked === k ? '' : k; render(); document.querySelector(`[data-day="${k}"]`)?.focus({preventScroll:true}); }
+});
+$('chart').addEventListener('pointerover', e => { const c = e.target.closest('.col'); if (c && e.pointerType === 'mouse') $('read').textContent = c.getAttribute('aria-label'); });
+$('chart').addEventListener('pointerleave', () => render());
+$('search').addEventListener('input', e => { query = e.target.value; max = 100; render(); });
+$('show').addEventListener('change', e => { show = e.target.value; max = 100; render(); });
+$('wprev').addEventListener('click', () => { week--; render(); });
+$('wnext').addEventListener('click', () => { week = Math.min(0, week + 1); render(); });
+
+/* ---------- export ---------- */
+const stamp = t => toInput(t).replace('T', ' ');
+$('csv').addEventListener('click', async () => {
+  const all = entries(); if (!all.length) return toast('Nothing to export yet');
+  const cell = s => `"${(/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`;
+  const data = '\ufeffWhen,Type,What\r\n' + all.map(e => [stamp(e.at), KINDS[e.type].word, cell(e.text)].join(',')).join('\r\n');
+  const filename = 'the-algorithm-journal.csv', blob = new Blob([data], {type:'text/csv'});
+  if (downloads) { try { await downloads.save({filename, data:blob}); toast('Journal exported'); } catch (err) { toast(err?.code === 'declined' ? 'Export cancelled' : err?.code === 'host_unavailable' ? 'This app cannot save files. Open The Algorithm in a browser to export.' : 'The export did not work. Try again, or use Copy as text.'); } return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$('copy').addEventListener('click', async () => {
+  const all = entries(); if (!all.length) return toast('Nothing to copy yet');
+  try { await navigator.clipboard.writeText(all.map(e => `${stamp(e.at)}  ${KINDS[e.type].word}: ${e.text}`).join('\n')); toast('Journal copied'); } catch { toast('The browser blocked copying'); }
+});
+addEventListener('claude:export', e => e.detail.setRows('#list', entries().map(x => ({When:stamp(x.at), Type:KINDS[x.type].word, What:x.text}))));
+
+/* ---------- start ---------- */
+$('preview').innerHTML = document.querySelector('#v-home .widget').innerHTML.replace(/<button/g, '<div').replace(/<\/button>/g, '</div>').replace(/ (id|data-log)="[^"]*"/g, '').replace(/<p class="last".*?<\/p>/s, '');
+let shownDay = key(Date.now());
+const tick = () => { if (key(Date.now()) !== shownDay) { shownDay = key(Date.now()); render(); } };
+setInterval(tick, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); flushAll(); } });
+
+function start(s) {
+  s = s || {};
+  if (s.query) { query = $('search').value = s.query; }
+  if (s.show && s.show !== 'ALL') { show = s.show; document.querySelector(`input[name=show][value=${show}]`).checked = true; }
+  week = s.week | 0;
+  applyLook(); go(); render(); connect();
+  if (s.draft && KINDS[s.draft.type]) {
+    openSheet(s.draft.type, s.draft.id ? {id:s.draft.id, text:s.draft.text, at:Date.now()} : null);
+    $('what').value = s.draft.text || '';
+    if (s.draft.when) { $('when').value = s.draft.when; $('when-box').hidden = false; $('when-btn').hidden = true; }
+  }
+}
+const hot = window.claude?.hot;
+hot?.snapshot(() => ({query, show, week, draft:draft && {type:draft.type, id:draft.id, text:$('what').value, when:$('when').value}}));
+hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+<script>
+/* Only in the public beta: offline use, and the prompt to add the app to a phone's home screen. */
+{
+const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const HIDE = 'algorithm.install.hidden';
+const hidden = () => { try { return localStorage.getItem(HIDE) === '1'; } catch { return false; } };
+const card = document.getElementById('install'), how = document.getElementById('install-how'), add = document.getElementById('install-add');
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let ask = null;
+const show = words => { if (installed || hidden()) return; how.textContent = words; card.hidden = false; };
+if (ios) show('In Safari, tap Share, then Add to Home Screen. Do this before you start: entries logged in the browser do not move over to the app.');
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; add.hidden = false; show('It opens like any other app, works offline, and your entries are less likely to be cleared.'); });
+addEventListener('appinstalled', () => { card.hidden = true; });
+add.addEventListener('click', async () => { if (!ask) return; const a = ask; ask = null; add.hidden = true; card.hidden = true; try { await a.prompt(); } catch {} });
+document.getElementById('install-no').addEventListener('click', () => { card.hidden = true; try { localStorage.setItem(HIDE, '1'); } catch {} });
+
+/* Ask the browser not to clear entries when it is short of space. */
+document.getElementById('form').addEventListener('submit', () => { navigator.storage?.persist?.().catch(() => {}); });
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

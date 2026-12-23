@@ -1,0 +1,29 @@
+{
+ "id": "./",
+ "name": "The Algorithm",
+ "short_name": "The Algorithm",
+ "description": "A small journal for what you let in and what you leave alone. No account needed.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FDFBF7",
+ "theme_color": "#FDFBF7",
+ "icons": [
+  {
+   "src": "icons/192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
