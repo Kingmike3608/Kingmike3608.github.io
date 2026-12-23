@@ -26,9 +26,9 @@
 [data-palette=rose]{
   --f:light-dark(#BE123C,#FFA3B5); --f-bg:light-dark(#FFE9EC,#3D1B24); --f-line:light-dark(#FBC4CD,#6E2C3C); --f-c:light-dark(#BE123C,#D62F56); --f-s:#BE123C; --f-on:#fff;
   --a:light-dark(#046C4E,#86E0BD); --a-bg:light-dark(#DFF8EC,#12342B); --a-line:light-dark(#9FE5C6,#225C4B); --a-c:light-dark(#0B9F73,#27B084); --a-s:#047857; --a-on:#fff}
-[data-palette=terracotta]{
-  --f:light-dark(#9A3412,#FDBA8C); --f-bg:light-dark(#FFEBD6,#3B2215); --f-line:light-dark(#FBC58F,#70401F); --f-c:light-dark(#C2410C,#E0662F); --f-s:#B93C0A; --f-on:#fff;
-  --a:light-dark(#0F5F59,#86E3D7); --a-bg:light-dark(#D3F7F0,#11332F); --a-line:light-dark(#93E5D8,#205E57); --a-c:light-dark(#0D9488,#1A9E93); --a-s:#0F766E; --a-on:#fff}
+[data-palette=terracotta]{ /* the two bowls in the icon: the dark one filters, the light one receives */
+  --f:#FFF1E4; --f-bg:light-dark(#87402A,#8D442C); --f-line:light-dark(#87402A,#A9603F); --f-c:light-dark(#7D3520,#B0603F); --f-s:#7D3520; --f-on:#FFF1E4;
+  --a:#43190C; --a-bg:light-dark(#E0A680,#DB9F79); --a-line:light-dark(#CD855D,#F0C3A2); --a-c:light-dark(#CB7C52,#E6B08C); --a-s:#DB9F79; --a-on:#3B1509}
 [data-palette=slate]{
   --f:light-dark(#475569,#CBD5E1); --f-bg:light-dark(#F1F4F8,#2B2E34); --f-line:light-dark(#CBD5E1,#4C535F); --f-c:light-dark(#64748B,#7C8799); --f-s:#475569; --f-on:#fff;
   --a:light-dark(#0F172A,#F1F5F9); --a-bg:light-dark(#DDE4EE,#404856); --a-line:light-dark(#94A3B8,#6B7789); --a-c:light-dark(#0F172A,#E2E8F0); --a-s:light-dark(#0F172A,#E2E8F0); --a-on:light-dark(#fff,#0F172A)}
@@ -334,7 +334,7 @@ textarea.field{display:block;resize:vertical;font-family:inherit;line-height:1.4
       <div>
         <fieldset><legend>Palette</legend><div class="opts" data-set="palette">
           <label class="opt"><input type="radio" name="palette" value="rose"><i style="background:#BE123C"></i><i style="background:#0B9F73"></i>Rose and emerald</label>
-          <label class="opt"><input type="radio" name="palette" value="terracotta"><i style="background:#C2410C"></i><i style="background:#0D9488"></i>Terracotta and teal</label>
+          <label class="opt"><input type="radio" name="palette" value="terracotta"><i style="background:#7D3520"></i><i style="background:#DB9F79"></i>Brown and terracotta</label>
           <label class="opt"><input type="radio" name="palette" value="slate"><i style="background:#94A3B8"></i><i style="background:#0F172A"></i>Monochrome slate</label>
         </div></fieldset>
         <fieldset><legend>Card style</legend><div class="opts" data-set="card">
