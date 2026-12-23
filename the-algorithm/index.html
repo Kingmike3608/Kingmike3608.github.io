@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FDFBF7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1B1714" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="The Algorithm">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/bowls-tab.png"><link rel="apple-touch-icon" href="icons/bowls-180.png">
 <style>
 :root{
   color-scheme:light dark;
@@ -52,7 +52,8 @@ svg.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-
 .top,main{width:100%;max-width:1120px;margin-inline:auto;padding-inline:20px}
 .top{display:flex;align-items:center;gap:16px;min-height:72px}
 .brand{display:flex;align-items:center;gap:10px;font:700 21px/1 var(--serif);margin-right:auto;white-space:nowrap}
-.brand>span{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:light-dark(#3B3632,#4A423B);color:#FDE9C8}
+.brand img{width:46px;height:46px;border-radius:13px;border:1px solid var(--line);flex:none}
+.by{display:block;margin-top:5px;font:500 13px/1.2 var(--sans);color:var(--muted)}
 .plat{display:flex;align-items:center;gap:6px}
 nav{display:flex;gap:4px;background:var(--sunk);padding:5px;border-radius:18px}
 nav a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:13px;color:var(--muted);font-weight:600;font-size:15px;text-decoration:none}
@@ -247,7 +248,6 @@ form>label,.fl{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
   <symbol id="plusbox" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
   <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12.500 5 5L19.500 7"/></symbol>
   <symbol id="dots" viewBox="0 0 24 24"><path d="M12 5v.01M12 12v.01M12 19v.01"/></symbol>
-  <symbol id="leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.800 6.100C15.500 5 17 4.500 19 2c1 2 2 4.200 2 8 0 5.500-4.800 10-10 10ZM2 21c0-3 1.900-5.400 5.100-6 2.400-.5 4.900-2 5.900-3"/></symbol>
   <symbol id="house" viewBox="0 0 24 24"><path d="M3 10.500 12 3l9 7.500V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></symbol>
   <symbol id="book" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3Z"/></symbol>
   <symbol id="bars" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol>
@@ -260,7 +260,7 @@ form>label,.fl{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
 </svg>
 
 <header class="top">
-  <div class="brand"><span><svg class="i"><use href="#leaf"/></svg></span>The Algorithm <small class="beta">Beta</small></div>
+  <div class="brand"><img src="data:image/webp;base64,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" alt="" width="46" height="46"><div>The Algorithm <small class="beta">Beta</small><small class="by">Created by Risi Marie</small></div></div>
   <nav aria-label="Main">
     <a href="#home"><svg class="i"><use href="#house"/></svg>Home</a>
     <a href="#journal"><svg class="i"><use href="#book"/></svg>Journal</a>
