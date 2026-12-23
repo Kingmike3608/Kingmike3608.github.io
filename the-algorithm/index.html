@@ -180,8 +180,7 @@ legend,.lab{font:700 19px var(--serif);padding:0;margin-bottom:10px;display:flex
 .opt i{width:18px;height:18px;border-radius:50%;flex:none}
 .opt i+i{margin-left:-15px}
 input[type=range]{width:100%;height:44px;accent-color:var(--strong);cursor:pointer}
-.switch{display:flex;align-items:center;gap:14px;min-height:52px;font-weight:600;cursor:pointer}
-.switch input{width:24px;height:24px;accent-color:var(--strong);margin:0}
+.hint{color:var(--muted);font-size:15px;margin:-4px 0 12px}
 .preview{pointer-events:none}
 .preview .tap{min-height:170px}
 .preview .tap svg.i{width:52px;height:52px}
@@ -342,7 +341,15 @@ form>label,.fl{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
         </div></fieldset>
         <label class="lab" for="radius">Corner roundness <output id="rval"></output></label>
         <input type="range" id="radius" min="12" max="40">
-        <label class="switch"><input type="checkbox" id="sound">Play a soft tone when I log something</label>
+        <fieldset style="margin-top:18px"><legend>Sound when you log</legend><p class="hint">Tap one to hear it, first for Not interested, then for Interested. If an iPhone stays quiet, turn off silent mode.</p><div class="opts" data-set="sound" id="sounds">
+          <label class="opt"><input type="radio" name="sound" value="soft">Soft tone</label>
+          <label class="opt"><input type="radio" name="sound" value="bell">Bell</label>
+          <label class="opt"><input type="radio" name="sound" value="bowl">Singing bowl</label>
+          <label class="opt"><input type="radio" name="sound" value="wood">Wood tap</label>
+          <label class="opt"><input type="radio" name="sound" value="drop">Water drop</label>
+          <label class="opt"><input type="radio" name="sound" value="harp">Harp</label>
+          <label class="opt"><input type="radio" name="sound" value="off">No sound</label>
+        </div></fieldset>
         <div class="data" id="install-studio" hidden><h2 style="margin-bottom:8px">Home screen</h2><p>Add The Algorithm to your home screen so it opens like any other app.</p><div class="tools" style="margin-bottom:28px"><button class="btn" id="studio-how">Show me how</button></div></div>
         <div class="data"><h2 style="margin-bottom:8px">Your journal</h2><p id="where"></p><div class="tools"><button class="btn" id="csv">Export as CSV</button><button class="btn" id="copy">Copy as text</button></div></div>
       </div>
@@ -384,8 +391,9 @@ const KINDS = {
   AMPLIFY: {cls:'a', title:'Interested', ask:'What are you amplifying?', hint:'Fresh herbal tea in the afternoon slump', save:'Amplify it', done:'Amplified', word:'Amplified',
             ideas:['Fresh herbal tea','A kind message','A walk outside']},
 };
-const LOOK = {palette:['rose','terracotta','slate'], card:['cream','paper','glow','white'], symbol:['cross','shield','text']};
-const DEFAULTS = {palette:'rose', card:'cream', symbol:'cross', radius:28, sound:true};
+const LOOK = {palette:['rose','terracotta','slate'], card:['cream','paper','glow','white'], symbol:['cross','shield','text'],
+  sound:['soft','bell','bowl','wood','drop','harp','off']};
+const DEFAULTS = {palette:'rose', card:'cream', symbol:'cross', radius:28, sound:'soft'};
 const VIEWS = ['home','journal','insights','studio'];
 const loc = (navigator.language || 'en').startsWith('en') ? navigator.language : 'en';
 
@@ -491,7 +499,7 @@ const tidyLook = l => {
   const o = {...DEFAULTS};
   for (const k in LOOK) if (LOOK[k].includes(l?.[k])) o[k] = l[k];
   if (l?.radius >= 12 && l.radius <= 40) o.radius = Math.round(l.radius);
-  if (typeof l?.sound === 'boolean') o.sound = l.sound;
+  if (l?.sound === false) o.sound = 'off'; /* saved before there was a choice of sounds */
   return o;
 };
 let look = tidyLook(disk.get(LOOKS)), lookDirty = false, lookTimer = 0, lookBusy = false;
@@ -503,7 +511,6 @@ function applyLook() {
   document.body.style.setProperty('--r', look.radius + 'px');
   if (document.activeElement !== $('radius')) $('radius').value = look.radius;
   $('rval').textContent = look.radius + 'px';
-  $('sound').checked = look.sound;
 }
 function changeLook(k, v) {
   look = {...look, [k]:v}; lookDirty = true;
@@ -519,23 +526,43 @@ async function saveLook() {
 }
 document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('change', e => changeLook(b.dataset.set, e.target.value)));
 $('radius').addEventListener('input', e => changeLook('radius', +e.target.value));
-$('sound').addEventListener('change', e => { changeLook('sound', e.target.checked); if (look.sound) tone('AMPLIFY'); });
+$('sounds').addEventListener('click', e => { if (e.target.name === 'sound') playSound(e.target.value, ['FILTER', 'AMPLIFY']); });
 
-/* ---------- sound: the two tones from the prototype ---------- */
-let audio = null;
-function tone(type) {
-  try { navigator.vibrate?.(type === 'FILTER' ? [30] : [20, 20]); } catch {}
-  if (!look.sound) return;
+/* ---------- sound ----------
+   Each note is [start, from Hz, to Hz, volume, seconds, wave]. 'soft' is the pair from the prototype. */
+const bell = (f, v, len) => [[0, f, f, v, len], [0, f*2, f*2, v*.5, len*.6], [0, f*2.76, f*2.76, v*.3, len*.35], [0, f*5.4, f*5.4, v*.12, len*.15]];
+const bowl = (f, v, len) => [[0, f, f, v, len], [0, f*1.006, f*1.006, v*.7, len], [0, f*2.71, f*2.71, v*.4, len*.6], [0, f*5.15, f*5.15, v*.1, len*.3]];
+const SOUNDS = {
+  soft: {gap:.55, FILTER:[[0, 220, 110, .15, .2]], AMPLIFY:[[0, 440, 659.25, .2, .25]]},
+  bell: {gap:1, FILTER:bell(392, .13, .9), AMPLIFY:bell(784, .13, 1.6)},
+  bowl: {gap:1.7, FILTER:bowl(220, .09, 2), AMPLIFY:bowl(330, .09, 3)},
+  wood: {gap:.5, FILTER:[[0, 420, 180, .5, .1, 'triangle']], AMPLIFY:[[0, 640, 320, .4, .09, 'triangle'], [.13, 860, 430, .45, .1, 'triangle']]},
+  drop: {gap:.6, FILTER:[[0, 900, 300, .25, .18]], AMPLIFY:[[0, 420, 1250, .22, .13], [.15, 620, 1800, .18, .13]]},
+  harp: {gap:.9, FILTER:[[0, 392, 392, .22, .5, 'triangle'], [.12, 293.66, 293.66, .22, .7, 'triangle']],
+         AMPLIFY:[[0, 523.25, 523.25, .2, .7, 'triangle'], [.09, 659.25, 659.25, .2, .8, 'triangle'], [.18, 783.99, 783.99, .2, 1, 'triangle']]},
+};
+let audio = null, playing = null;
+function playSound(name, types) {
   try {
+    if (playing) { playing.gain.setTargetAtTime(0, audio.currentTime, .015); playing = null; }
+    const s = SOUNDS[name]; if (!s) return;
     audio ||= new (window.AudioContext || window.webkitAudioContext)();
     audio.resume();
-    const [from, to, vol, len] = type === 'FILTER' ? [220, 110, .15, .2] : [440, 659.25, .2, .25];
-    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
-    o.connect(g); g.connect(audio.destination);
-    o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + len);
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.01, t + len);
-    o.start(); o.stop(t + len);
+    const out = playing = audio.createGain(); out.connect(audio.destination);
+    types.forEach((type, i) => {
+      for (const [start, from, to, vol, len, wave] of s[type]) {
+        const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + .01 + i * s.gap + start;
+        o.type = wave || 'sine'; o.connect(g); g.connect(out);
+        o.frequency.setValueAtTime(from, t); if (to !== from) o.frequency.exponentialRampToValueAtTime(to, t + len);
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0005, t + len);
+        o.start(t); o.stop(t + len + .02);
+      }
+    });
   } catch {}
+}
+function tone(type) {
+  try { navigator.vibrate?.(type === 'FILTER' ? [30] : [20, 20]); } catch {}
+  playSound(look.sound, [type]);
 }
 
 /* ---------- drawing ---------- */
