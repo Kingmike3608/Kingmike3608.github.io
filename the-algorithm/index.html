@@ -224,6 +224,14 @@ form>label,.fl{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
 #install h2{display:block;font-size:19px;margin-bottom:6px}
 #install p{color:var(--muted);font-size:15px}
 #install .tools{margin-top:6px}
+.gd{padding:22px 22px calc(22px + env(safe-area-inset-bottom))}
+.gd .sh{align-items:flex-start}
+.gd h2:focus-visible{outline:0}
+#guide-steps{list-style:none;margin:0;padding:0}
+#guide-steps li{display:flex;align-items:center;gap:14px;padding:10px 0;font-size:17px;line-height:1.4}
+#guide-steps .mark{width:48px;height:48px;border-radius:14px;border-color:var(--line);background:var(--sunk)}
+#guide-steps .mark svg.i{width:24px;height:24px}
+#guide-note{margin-top:10px;color:var(--muted)}
 </style>
 </head>
 <body data-palette="rose" data-card="cream" data-symbol="cross">
@@ -233,6 +241,10 @@ form>label,.fl{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
   <symbol id="heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.500 3c-1.800 0-3 .5-4.500 2-1.500-1.500-2.700-2-4.500-2A5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4 3 5.500l7 7Z"/></symbol>
   <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.500c2 1.700 4.700 2.700 8 2.800V13c0 4.500-3.200 7.200-8 8.800C7.200 20.200 4 17.500 4 13V5.300c3.300-.1 6-1.100 8-2.800Z"/></symbol>
   <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3c.9 5.200 3.800 8.100 9 9-5.200.9-8.100 3.800-9 9-.9-5.200-3.800-8.100-9-9 5.200-.9 8.100-3.800 9-9Z"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V3M8 6.500 12 2.500l4 4M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></symbol>
+  <symbol id="plusbox" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12.500 5 5L19.500 7"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><path d="M12 5v.01M12 12v.01M12 19v.01"/></symbol>
   <symbol id="leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.800 6.100C15.500 5 17 4.500 19 2c1 2 2 4.200 2 8 0 5.500-4.800 10-10 10ZM2 21c0-3 1.900-5.400 5.100-6 2.400-.5 4.900-2 5.900-3"/></symbol>
   <symbol id="house" viewBox="0 0 24 24"><path d="M3 10.500 12 3l9 7.500V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></symbol>
   <symbol id="book" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3Z"/></symbol>
@@ -259,7 +271,7 @@ form>label,.fl{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
   <div id="note" class="note" role="status" hidden></div>
 
   <section id="v-home">
-    <div id="install" hidden><h2>Add it to your home screen</h2><p id="install-how"></p><div class="tools"><button class="btn" id="install-add" hidden>Add it</button><button class="link" id="install-no">Not now</button></div></div>
+    <div id="install" hidden><h2>Add it to your home screen</h2><p>It opens like any other app and works offline.</p><div class="tools"><button class="btn" id="install-how">Show me how</button><button class="link" id="install-no">Not now</button></div></div>
     <div class="two">
       <div>
         <div class="head"><p class="date" id="date"></p><h1>What just landed in your feed?</h1></div>
@@ -331,6 +343,7 @@ form>label,.fl{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
         <label class="lab" for="radius">Corner roundness <output id="rval"></output></label>
         <input type="range" id="radius" min="12" max="40">
         <label class="switch"><input type="checkbox" id="sound">Play a soft tone when I log something</label>
+        <div class="data" id="install-studio" hidden><h2 style="margin-bottom:8px">Home screen</h2><p>Add The Algorithm to your home screen so it opens like any other app.</p><div class="tools" style="margin-bottom:28px"><button class="btn" id="studio-how">Show me how</button></div></div>
         <div class="data"><h2 style="margin-bottom:8px">Your journal</h2><p id="where"></p><div class="tools"><button class="btn" id="csv">Export as CSV</button><button class="btn" id="copy">Copy as text</button></div></div>
       </div>
       <div class="sticky"><div class="widget preview" aria-hidden="true" id="preview"></div></div>
@@ -351,6 +364,12 @@ form>label,.fl{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
     <div class="act"><button type="button" class="btn" id="cancel">Cancel</button><button class="btn" id="save"></button></div>
   </form>
 </dialog>
+
+<dialog id="guide" aria-labelledby="guide-t"><div class="gd">
+  <div class="sh"><h2 id="guide-t" tabindex="-1" autofocus>Put The Algorithm on your home screen</h2><button class="ico" id="guide-x" aria-label="Close"><svg class="i"><use href="#cross"/></svg></button></div>
+  <ol id="guide-steps"></ol><p id="guide-note"></p>
+  <div class="act"><button class="btn" id="guide-later">Maybe later</button><button class="btn a-s" id="guide-main"></button></div>
+</div></dialog>
 
 <div id="toast" role="status" hidden><span id="toast-t"></span><button id="undo">Undo</button></div>
 
@@ -725,23 +744,66 @@ hot?.ready ? hot.ready(start) : start(hot?.data);
 }
 </script>
 <script>
-/* Only in the public beta: offline use, and the prompt to add the app to a phone's home screen. */
+/* Only in the public beta: offline use, and the guide that gets the app onto a phone's home screen. */
 {
+const el = id => document.getElementById(id), ua = navigator.userAgent;
+const mem = { get(k) { try { return localStorage.getItem('algorithm.guide.' + k) === '1'; } catch { return false; } }, set(k) { try { localStorage.setItem('algorithm.guide.' + k, '1'); } catch {} } };
 const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-const HIDE = 'algorithm.install.hidden';
-const hidden = () => { try { return localStorage.getItem(HIDE) === '1'; } catch { return false; } };
-const card = document.getElementById('install'), how = document.getElementById('install-how'), add = document.getElementById('install-add');
-const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-let ask = null;
-const show = words => { if (installed || hidden()) return; how.textContent = words; card.hidden = false; };
-if (ios) show('In Safari, tap Share, then Add to Home Screen. Do this before you start: entries logged in the browser do not move over to the app.');
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; add.hidden = false; show('It opens like any other app, works offline, and your entries are less likely to be cleared.'); });
-addEventListener('appinstalled', () => { card.hidden = true; });
-add.addEventListener('click', async () => { if (!ask) return; const a = ask; ask = null; add.hidden = true; card.hidden = true; try { await a.prompt(); } catch {} });
-document.getElementById('install-no').addEventListener('click', () => { card.hidden = true; try { localStorage.setItem(HIDE, '1'); } catch {} });
+const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const android = /Android/.test(ua), phone = ios || android;
+const insideApp = /FBAN|FBAV|Instagram|TikTok|musical_ly|Snapchat|LinkedInApp|Twitter|Line\/|GSA\//.test(ua) || (ios && !/Safari\//.test(ua)) || /; wv\)/.test(ua);
+const pic = n => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+let ask = null; /* the browser's own one-tap prompt, on Android browsers that offer it */
+
+function draw() {
+  let steps = [], note = '', main = '';
+  if (insideApp) {
+    note = `This page opened inside another app, which cannot add it. Copy the link and open it in ${ios ? 'Safari' : 'Chrome'}, then you will see the steps.`;
+    main = 'Copy link';
+  } else if (ask) {
+    note = 'It gets its own icon, opens like any other app and works offline.';
+    main = 'Add to home screen';
+  } else if (ios) {
+    steps = [['share', /CriOS|FxiOS|EdgiOS/.test(ua) ? 'Tap <b>Share</b> beside the address bar.' : 'Tap <b>Share</b>. If you do not see it, open the menu beside the address bar first.'],
+      ['plusbox', 'Scroll down and tap <b>Add to Home Screen</b>.'], ['tick', 'Leave <b>Open as Web App</b> on if you see it, then tap <b>Add</b>.']];
+    note = 'Then open it from your home screen and log there. Anything you log in the browser stays in the browser.';
+  } else {
+    steps = [['dots', 'Open your browser’s menu, usually three dots at the top right.'], ['plusbox', 'Tap <b>Add to Home screen</b> or <b>Install app</b>.'], ['tick', 'Confirm, then open it from your home screen.']];
+  }
+  el('guide-steps').innerHTML = steps.map(([i, t]) => `<li><span class="mark">${pic(i)}</span><p>${t}</p></li>`).join('');
+  el('guide-steps').hidden = !steps.length;
+  el('guide-note').textContent = note; el('guide-note').hidden = !note;
+  el('guide-main').textContent = main; el('guide-main').hidden = !main;
+}
+function refresh() {
+  const can = !installed && (phone || !!ask);
+  el('install').hidden = !can || mem.get('hidden');
+  el('install-studio').hidden = !can;
+}
+function openGuide() { mem.set('seen'); draw(); if (!el('guide').open && !el('sheet').open) el('guide').showModal(); }
+
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; draw(); refresh(); });
+addEventListener('appinstalled', () => { ask = null; mem.set('hidden'); el('guide').close(); el('install').hidden = el('install-studio').hidden = true; });
+el('guide-main').addEventListener('click', async () => {
+  if (insideApp) {
+    try { await navigator.clipboard.writeText(location.origin + location.pathname); el('guide-main').textContent = 'Link copied'; }
+    catch { el('guide-note').textContent = `Copy this link and open it in ${ios ? 'Safari' : 'Chrome'}: ${location.origin + location.pathname}`; }
+    return;
+  }
+  if (!ask) return;
+  const a = ask; ask = null; el('guide').close();
+  try { await a.prompt(); } catch {}
+  refresh();
+});
+for (const id of ['install-how', 'studio-how']) el(id).addEventListener('click', openGuide);
+for (const id of ['guide-x', 'guide-later']) el(id).addEventListener('click', () => el('guide').close());
+el('guide').addEventListener('click', e => { if (e.target === el('guide')) el('guide').close(); });
+el('install-no').addEventListener('click', () => { mem.set('hidden'); refresh(); });
+refresh();
+if (phone && !installed && !mem.get('seen')) setTimeout(openGuide, 500);
 
 /* Ask the browser not to clear entries when it is short of space. */
-document.getElementById('form').addEventListener('submit', () => { navigator.storage?.persist?.().catch(() => {}); });
+el('form').addEventListener('submit', () => { navigator.storage?.persist?.().catch(() => {}); });
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
