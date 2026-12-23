@@ -1,0 +1,564 @@
+{
+ "history": {
+  "2026-12": 24111
+ },
+ "projects": {
+  "Kingmike3608.github.io|the-algorithm/": {
+   "commits": [
+    [
+     "2026-12-23",
+     "Rename The Algorithm's icon palette to Sienna and terracotta"
+    ],
+    [
+     "2026-12-23",
+     "Match The Algorithm's terracotta palette to its icon"
+    ],
+    [
+     "2026-12-23",
+     "Let people import entries into The Algorithm beta"
+    ],
+    [
+     "2026-12-23",
+     "Give The Algorithm beta its new icon and a creator credit"
+    ],
+    [
+     "2026-12-23",
+     "Rewrite the mindset section on Insights in The Algorithm beta"
+    ],
+    [
+     "2026-12-23",
+     "Add a choice of logging sounds to The Algorithm beta"
+    ],
+    [
+     "2026-12-23",
+     "Reword the home headline in The Algorithm beta"
+    ],
+    [
+     "2026-12-23",
+     "Guide beta testers to add The Algorithm to their home screen"
+    ],
+    [
+     "2026-12-23",
+     "Add The Algorithm beta at /the-algorithm/"
+    ]
+   ],
+   "loc": {
+    "HTML & CSS": 981,
+    "JavaScript": 12
+   }
+  },
+  "StrikeReport|": {
+   "commits": [
+    [
+     "2026-07-28",
+     "Add files via upload"
+    ],
+    [
+     "2026-07-27",
+     "Update strike_report.html"
+    ],
+    [
+     "2026-07-27",
+     "Create 404.html"
+    ],
+    [
+     "2026-07-27",
+     "Update strike_report.html"
+    ],
+    [
+     "2026-07-27",
+     "Add files via upload"
+    ],
+    [
+     "2026-07-27",
+     "Add files via upload"
+    ],
+    [
+     "2026-07-27",
+     "Initial commit"
+    ]
+   ],
+   "loc": {
+    "HTML & CSS": 1614,
+    "Python": 893
+   }
+  },
+  "agency-ops|": {
+   "commits": [
+    [
+     "2026-12-16",
+     "Call script: ask for owner by name, offer the built site and a video, book a next-day callback for price"
+    ],
+    [
+     "2026-12-13",
+     "6 previews for businesses with outdated sites; Lighthouse 13 audit fix; contact-form sheet, CRM rows and Obsidian lead notes"
+    ],
+    [
+     "2026-12-13",
+     "Outdated-website leads: Maps search for 202 independent trades with sites, PageSpeed audit step, honest contact-form outreach rules"
+    ],
+    [
+     "2026-12-13",
+     "Press feedback, bigger hit areas, phone tidy-up on blur, snappier shake and Showpiece intro"
+    ],
+    [
+     "2026-12-13",
+     "Homepage pricing: outcome copy, per-day prices, FAQ, big CTAs after each section; fix up-front label; preview call buttons after sections"
+    ],
+    [
+     "2026-12-12",
+     ""
+    ],
+    [
+     "2026-12-12",
+     ""
+    ],
+    [
+     "2026-12-12",
+     ""
+    ],
+    [
+     "2026-12-12",
+     ""
+    ],
+    [
+     "2026-12-12",
+     ""
+    ],
+    [
+     "2026-12-11",
+     ""
+    ],
+    [
+     "2026-12-11",
+     ""
+    ],
+    [
+     "2026-12-09",
+     ""
+    ],
+    [
+     "2026-12-09",
+     ""
+    ],
+    [
+     "2026-12-09",
+     ""
+    ],
+    [
+     "2026-12-09",
+     ""
+    ],
+    [
+     "2026-12-09",
+     ""
+    ],
+    [
+     "2026-12-09",
+     ""
+    ],
+    [
+     "2026-12-09",
+     ""
+    ],
+    [
+     "2026-12-09",
+     ""
+    ],
+    [
+     "2026-12-09",
+     ""
+    ],
+    [
+     "2026-12-09",
+     ""
+    ],
+    [
+     "2026-12-09",
+     ""
+    ],
+    [
+     "2026-12-09",
+     ""
+    ],
+    [
+     "2026-12-09",
+     ""
+    ],
+    [
+     "2026-12-09",
+     ""
+    ],
+    [
+     "2026-12-09",
+     ""
+    ],
+    [
+     "2026-12-09",
+     ""
+    ]
+   ],
+   "loc": {
+    "HTML & CSS": 610,
+    "JavaScript": 301,
+    "Python": 730
+   }
+  },
+  "kalshi-arb-scanner|": {
+   "commits": [
+    [
+     "2026-12-21",
+     "Kalshi arbitrage scanner: risk-free combinations, clinched lines, tennis walkover value"
+    ],
+    [
+     "2026-12-21",
+     "Initial commit"
+    ]
+   ],
+   "loc": {
+    "Python": 498
+   }
+  },
+  "kalshi-streaks|": {
+   "commits": [
+    [
+     "2026-12-18",
+     "Live scores and stats during games, new-build check, rebuild every 15 minutes"
+    ],
+    [
+     "2026-12-18",
+     "Add Serie A and Bundesliga"
+    ],
+    [
+     "2026-12-18",
+     "Show season record % on every premade parlay, longshot and the slip, with a definition"
+    ],
+    [
+     "2026-12-18",
+     "Ladder picks: game-log bar cards, next-game defense ranks, all-time record"
+    ],
+    [
+     "2026-12-17",
+     "Apply sports pricing math: break-even, midpoint, fee-adjusted EV, error-gated ladder, closing-price check"
+    ],
+    [
+     "2026-12-13",
+     "Add injury reports and lineups from ESPN"
+    ],
+    [
+     "2026-12-13",
+     "Mark ladder rungs automatically from Kalshi settlements"
+    ],
+    [
+     "2026-12-13",
+     "Add a first-visit tour of the streaks page"
+    ],
+    [
+     "2026-12-13",
+     "Add per-sport ladder challenges with pick analysis"
+    ],
+    [
+     "2026-12-13",
+     "Add a Longshots tab and club and international soccer"
+    ],
+    [
+     "2026-12-13",
+     "Add a 5x suggested parlay"
+    ],
+    [
+     "2026-12-13",
+     "Suggest parlays near 1.5x, 2x and 3x"
+    ],
+    [
+     "2026-12-13",
+     "Add a parlay builder to the streaks page"
+    ],
+    [
+     "2026-12-13",
+     "Restyle streaks page as a scorekeeper's tally sheet"
+    ],
+    [
+     "2026-12-13",
+     "Redesign the streaks page UI"
+    ],
+    [
+     "2026-11-25",
+     "Run the streaks build hourly; GitHub drops most twice-daily scheduled runs"
+    ],
+    [
+     "2026-11-24",
+     "Add daily 100% streaks page with GitHub Pages deploy"
+    ]
+   ],
+   "loc": {
+    "Python": 1880,
+    "YAML": 47
+   }
+  },
+  "network-optimizer|": {
+   "commits": [
+    [
+     "2026-12-22",
+     "Fix what the first Windows and Linux test runs turned up"
+    ],
+    [
+     "2026-12-22",
+     "Teach the skill what real runs showed; document comparison and tests"
+    ],
+    [
+     "2026-12-22",
+     "Add a smoke test for macOS, Linux and Windows, run by GitHub Actions"
+    ],
+    [
+     "2026-12-22",
+     "Show what changed since the last run"
+    ],
+    [
+     "2026-12-22",
+     "Fix DNS timing; report uptime, login apps and Gatekeeper; run checks in parallel"
+    ],
+    [
+     "2026-12-22",
+     "Ask once per list of fixes, not once per fix"
+    ],
+    [
+     "2026-12-21",
+     "Detect DNS interception; add web page-load experiments"
+    ],
+    [
+     "2026-12-21",
+     "Fix under-reported CPU/energy on macOS; add experiment suite"
+    ],
+    [
+     "2026-12-21",
+     "Rename repo back to network-optimizer"
+    ],
+    [
+     "2026-12-21",
+     "Rename repo to magic-wand"
+    ],
+    [
+     "2026-12-21",
+     "Support Windows and Linux as the main computer"
+    ],
+    [
+     "2026-12-21",
+     "Add USB-C device support and document limitations"
+    ],
+    [
+     "2026-12-21",
+     "Add MIT license"
+    ],
+    [
+     "2026-12-21",
+     "Network optimizer skill for Claude Code"
+    ]
+   ],
+   "loc": {
+    "PowerShell": 140,
+    "Shell": 552,
+    "YAML": 16
+   }
+  },
+  "open-antimalware|": {
+   "commits": [
+    [
+     "2026-12-22",
+     "Refined card design for the window"
+    ],
+    [
+     "2026-12-22",
+     "Give the window its own design: a signal flag hoist"
+    ],
+    [
+     "2026-12-22",
+     "Drop down from the Mac menu bar"
+    ],
+    [
+     "2026-12-22",
+     "Release 0.3.0"
+    ],
+    [
+     "2026-12-22",
+     "Test the window on Linux too, and save a picture of it from each system"
+    ],
+    [
+     "2026-12-22",
+     "New window: dark card layout with switches and a protection score"
+    ],
+    [
+     "2026-12-22",
+     "Fix protection gaps and false all-clears"
+    ],
+    [
+     "2026-12-21",
+     "Release 0.2.0"
+    ],
+    [
+     "2026-12-21",
+     "Window tabs for real-time, VPN and identity; packaging and README"
+    ],
+    [
+     "2026-12-21",
+     "Identity protection: leaked passwords and emails, exposed personal data"
+    ],
+    [
+     "2026-12-21",
+     "VPN: WireGuard connection manager"
+    ],
+    [
+     "2026-12-21",
+     "Real-time protection: web protection"
+    ],
+    [
+     "2026-12-21",
+     "Real-time protection: app blocking and malware stopped at launch"
+    ],
+    [
+     "2026-12-21",
+     "README: download section, release steps, link to example frontends"
+    ],
+    [
+     "2026-12-21",
+     "Add example frontends: web dashboard and night-shift window"
+    ],
+    [
+     "2026-12-21",
+     "Release workflow with installers for macOS, Windows and Linux"
+    ],
+    [
+     "2026-12-21",
+     "Let the app relaunch itself when packaged"
+    ],
+    [
+     "2026-12-21",
+     "Fix Windows signature checks when started from PowerShell 7"
+    ],
+    [
+     "2026-12-21",
+     "Fix Linux sandbox report noise; make Windows signature test diagnosable"
+    ],
+    [
+     "2026-12-21",
+     "Cross-platform window, CI on macOS/Linux/Windows, README"
+    ],
+    [
+     "2026-12-21",
+     "Windows sandbox via Windows Sandbox"
+    ],
+    [
+     "2026-12-21",
+     "Linux sandbox: bubblewrap isolation, strace record"
+    ],
+    [
+     "2026-12-21",
+     "Real-time protection on Linux and Windows; faster passes"
+    ],
+    [
+     "2026-12-21",
+     "Cross-platform startup-item, signature and trojan checks"
+    ],
+    [
+     "2026-12-21",
+     "Add MIT license"
+    ],
+    [
+     "2026-12-21",
+     "Open-source on-demand and real-time malware scanner for macOS"
+    ]
+   ],
+   "loc": {
+    "HTML & CSS": 257,
+    "Python": 4279,
+    "Shell": 40,
+    "YAML": 99
+   }
+  },
+  "resale-manager|": {
+   "commits": [
+    [
+     "2026-12-23",
+     "Find sales on hand-posted marketplaces from sale emails"
+    ],
+    [
+     "2026-12-23",
+     "Add the resale manager"
+    ],
+    [
+     "2026-12-23",
+     "Initial commit"
+    ]
+   ],
+   "loc": {
+    "HTML & CSS": 196,
+    "TypeScript": 7699,
+    "YAML": 44
+   }
+  },
+  "ulpose|": {
+   "commits": [
+    [
+     "2026-12-23",
+     "Merge pull request #3 from Kingmike3608/improve/fewer-round-trips"
+    ],
+    [
+     "2026-12-23",
+     "Halve the tokens an agent needs to test a project"
+    ],
+    [
+     "2026-12-22",
+     "Merge pull request #2 from Kingmike3608/fix/hidden-test-failures"
+    ],
+    [
+     "2026-12-22",
+     "Report a test as failed when any part of its command fails"
+    ],
+    [
+     "2026-12-22",
+     "Merge pull request #1 from Kingmike3608/finish-first-version"
+    ],
+    [
+     "2026-12-22",
+     "Mention pipx for Homebrew's Python"
+    ],
+    [
+     "2026-12-22",
+     "Correct how long the Windows image takes to prepare"
+    ],
+    [
+     "2026-12-22",
+     "Add benchmarks, shrink images, and start from folders with spaces in their path"
+    ],
+    [
+     "2026-12-22",
+     "Drop the memory balloon, trim caches after commands, slim down the Windows image"
+    ],
+    [
+     "2026-12-22",
+     "Look at windows, list environments quickly and test graphics on Linux"
+    ],
+    [
+     "2026-12-22",
+     "Confine copies out of a guest, and make Linux hosts and SSH remotes work"
+    ],
+    [
+     "2026-12-22",
+     "Keep listing environments safe while others create and destroy them"
+    ],
+    [
+     "2026-12-22",
+     "Make Windows programs and full memory reliable, and add tests"
+    ],
+    [
+     "2026-12-22",
+     "Add ULPOSE: Linux, Windows and macOS test environments on Apple silicon"
+    ]
+   ],
+   "loc": {
+    "Go": 97,
+    "Python": 2867,
+    "Swift": 259
+   }
+  }
+ }
+}

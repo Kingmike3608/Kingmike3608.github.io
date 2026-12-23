@@ -1,0 +1,36 @@
+name: Update portfolio
+
+on:
+  schedule:
+    - cron: "23 7 * * *"   # every day at 07:23 UTC
+  workflow_dispatch:       # "Run workflow" button on the Actions tab
+  push:
+    branches: [main]
+    paths: ["tools/**"]    # rebuild when the project list or the script changes
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-portfolio
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # PORTFOLIO_TOKEN (optional secret): a fine-grained token with read-only Contents and Metadata on all
+      # your repos. Without it, public repos update and private ones keep their last saved numbers.
+      - run: python3 tools/build_portfolio.py
+        env:
+          PORTFOLIO_TOKEN: ${{ secrets.PORTFOLIO_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update portfolio numbers and projects from GitHub"
+          git pull --rebase origin main
+          git push origin HEAD:main

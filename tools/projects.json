@@ -1,0 +1,252 @@
+{
+  "owner": "Kingmike3608",
+  "_note": "Public repos appear automatically. Private repos appear only if listed under projects. Hidden repos never appear. Text here overrides what GitHub says. 'include' patterns are counted even if an exclude matches.",
+  "hidden": [
+    "obsidian-neural",
+    "Kingmike3608.github.io"
+  ],
+  "exclude": [
+    "(^|/)vendor/",
+    "(^|/)node_modules/",
+    "(^|/)dist/",
+    "\\.min\\.js$",
+    "(^|/)package-lock\\.json$",
+    "(^|/)testdata/"
+  ],
+  "history": {
+    "2026-07": 2507,
+    "2026-08": 2507,
+    "2026-09": 2507,
+    "2026-10": 2507,
+    "2026-11": 3145
+  },
+  "projects": [
+    {
+      "repo": "resale-manager",
+      "private": true,
+      "name": "Resale manager",
+      "kind": "Reselling app",
+      "hero": "a resale manager that lists clothes on every marketplace",
+      "summary": "Photograph your clothes, check what the AI found, and approve. It writes a listing for each marketplace, publishes where the marketplace allows it, watches for sales and takes sold items down everywhere else.",
+      "bullets": [
+        "Publishes to eBay and Depop through their APIs",
+        "Prepares listings for Vinted, Grailed, Poshmark, Mercari and others to post by hand",
+        "Reads sale emails so a sold item comes down everywhere"
+      ],
+      "chips": [
+        "TypeScript",
+        "Vite",
+        "Drizzle",
+        "Docker",
+        "Vitest"
+      ],
+      "shot_html": "<div class=\"shot term\" aria-hidden=\"true\"><div class=\"cmd\">1 photo &rarr; 8 marketplaces</div><div class=\"out\"><b>eBay, Depop:</b> posted by the app</div><div class=\"out dim\">6 more: ready to paste</div><div class=\"out\">Sold once &rarr; down everywhere</div><div class=\"cap\">No logins where automation isn't allowed</div></div>"
+    },
+    {
+      "repo": "Kingmike3608.github.io",
+      "path": "the-algorithm/",
+      "name": "The Algorithm",
+      "kind": "Journal web app",
+      "credit": "created by Risi Marie",
+      "hero": "a journal app that works offline",
+      "summary": "A small journal for what you let in and what you leave alone. Tap Interested or Not interested, name it, and the week's insights show what you amplified and what you filtered out.",
+      "bullets": [
+        "Installs to a phone's home screen and works offline",
+        "No account: entries stay in your browser, with CSV export and import",
+        "Themes, logging sounds and a weekly insights view"
+      ],
+      "chips": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "PWA",
+        "Service worker"
+      ],
+      "image": "img/algorithm.webp",
+      "badge": "Beta",
+      "badge_corner": true,
+      "alt": "The Algorithm home screen: the question What just showed up in my life, and how will I respond? above two large buttons, Not interested and Interested.",
+      "links": [
+        {
+          "label": "Try the beta",
+          "url": "https://kingmike3608.github.io/the-algorithm/",
+          "main": true
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/Kingmike3608/Kingmike3608.github.io/tree/main/the-algorithm"
+        }
+      ]
+    },
+    {
+      "repo": "ulpose",
+      "name": "ULPOSE",
+      "kind": "Developer tool",
+      "hero": "throwaway test environments for other operating systems",
+      "summary": "Light, disposable environments for testing software on another operating system, for developers and AI coding agents. Linux, Windows programs through Wine, and sandboxed macOS, from one command.",
+      "bullets": [
+        "A Linux environment runs its first command in 0.6 seconds (2.1 for a regular VM, on the same Mac)",
+        "About 120 MB of memory idle, against 243 MB for a VM",
+        "Says plainly what a pass means: Wine is not real Windows"
+      ],
+      "chips": [
+        "Python",
+        "Virtualization",
+        "Wine",
+        "Podman"
+      ],
+      "shot_html": "<div class=\"shot term\" aria-hidden=\"true\"><div class=\"cmd\">$ ulpose run linux -- make test</div><div class=\"out\"><b>0.6 s</b> to first command</div><div class=\"out\"><b>120 MB</b> idle memory</div><div class=\"out dim\">regular VM: 2.1 s · 243 MB</div><div class=\"cap\">Measured on an M3 Mac</div></div>"
+    },
+    {
+      "repo": "open-antimalware",
+      "name": "open-antimalware",
+      "kind": "Security app",
+      "hero": "an open-source malware scanner",
+      "summary": "A small, open-source malware scanner for macOS, Windows and Linux: trojan checks, a sandbox for suspicious files, real-time protection with app and web blocking, a WireGuard VPN manager and leak checks, in plain Python.",
+      "bullets": [
+        "Checks files against MalwareBazaar, plus ClamAV and YARA if installed",
+        "Blocks about 18,000 known malware and phishing sites",
+        "Installers for macOS, Windows and Debian/Ubuntu; tested on every push"
+      ],
+      "chips": [
+        "Python",
+        "Sandboxing",
+        "WireGuard",
+        "GitHub Actions"
+      ],
+      "image": "img/open-antimalware.webp",
+      "badge": "Release",
+      "alt": "The open-antimalware window: a protection score of 4 of 5, buttons to scan a folder, check a file or run one in a sandbox, and switches for malware protection, web protection, app blocking and VPN."
+    },
+    {
+      "repo": "network-optimizer",
+      "name": "Network Optimizer",
+      "kind": "Claude Code skill",
+      "hero": "a Claude Code skill that tunes your network and computer",
+      "summary": "A Claude Code skill that diagnoses a computer and its network on macOS, Windows or Linux, shows what changed since the last run, and applies only the fixes you approve.",
+      "bullets": [
+        "Wi-Fi, latency, DNS, throughput, bandwidth hogs and LAN devices",
+        "Memory, CPU hogs, battery, startup apps and security settings",
+        "Checks other machines over SSH or a USB-C cable; focus mode for one app"
+      ],
+      "chips": [
+        "Shell",
+        "PowerShell",
+        "Claude Code",
+        "GitHub Actions"
+      ],
+      "shot_html": "<div class=\"shot term\" aria-hidden=\"true\"><div class=\"cmd\">&gt; optimize my network</div><div class=\"out\">Wi-Fi · latency · DNS · speed</div><div class=\"out\">memory · CPU · battery · startup apps</div><div class=\"out dim\">fixes ranked by impact, applied on your yes</div><div class=\"cap\">macOS, Windows and Linux</div></div>"
+    },
+    {
+      "repo": "kalshi-arb-scanner",
+      "private": true,
+      "name": "kalshi-arb-scanner",
+      "kind": "Trading bot",
+      "hero": "a Kalshi arbitrage scanner",
+      "summary": "Scans every open Kalshi market for risk-free combinations, props already clinched in live games, and tennis matches mispriced against the walkover rule. It reports honestly when nothing is there, which is most of the time.",
+      "bullets": [
+        "Full board in under a minute, priced after Kalshi's fee",
+        "Live NBA, NHL and NFL box scores for clinched lines",
+        "Signed API orders with per-pick and daily caps and a STOP file"
+      ],
+      "chips": [
+        "Python",
+        "REST APIs",
+        "RSA-PSS signing",
+        "Kalshi API"
+      ],
+      "shot_html": "<div class=\"shot term\" aria-hidden=\"true\"><div class=\"cmd\">$ python -m kalshi_bot arb</div><div class=\"out\"><b class=\"num\">16,020</b> events scanned</div><div class=\"out\"><b class=\"num\">0</b> free combinations</div><div class=\"out dim\">closest: +1.5¢ after fees</div><div class=\"cap\">Dry run by default · hard spending caps</div></div>"
+    },
+    {
+      "repo": "agency-ops",
+      "private": true,
+      "name": "Callbright Web Studio",
+      "kind": "Web studio and site generator",
+      "hero": "a web studio with client previews",
+      "exclude": [
+        "^site/",
+        "/out/",
+        "^\\.claude/",
+        "^obsidian/"
+      ],
+      "summary": "A one-person studio that builds websites for local trades. A Python build turns a business's public listing into a preview site in four motion styles.",
+      "bullets": [
+        "12 preview sites × 4 styles, from plain to a GSAP showpiece",
+        "Link-preview cards rendered with Playwright",
+        "Every page checked at phone and desktop widths before deploy"
+      ],
+      "chips": [
+        "Python",
+        "GSAP",
+        "Lenis",
+        "Cloudflare Workers",
+        "Stripe"
+      ],
+      "image": "img/callbright.webp",
+      "badge": "Live",
+      "alt": "The Callbright Web Studio homepage: a headline about websites that get local trades more phone calls, beside a phone showing a sample site.",
+      "links": [
+        {
+          "label": "Live site",
+          "url": "https://callbright-previews.callbright.workers.dev/",
+          "main": true
+        }
+      ],
+      "include": [
+        "^demos/out/vendor/callbright-motion\\.js$"
+      ]
+    },
+    {
+      "repo": "kalshi-streaks",
+      "name": "kalshi-streaks",
+      "kind": "Daily data page",
+      "hero": "a streaks page with live scores rebuilt every 15 minutes",
+      "summary": "Finds the highest Kalshi line each player or team has hit in every recent game, from ESPN game logs. Adds a parlay builder, longshots, a ladder challenge per sport with game-log charts and defense ranks, injuries, and live scores during games.",
+      "bullets": [
+        "9 leagues plus European cups and international soccer, one Python file",
+        "Pricing math: break-even, fees, expected value, season record %",
+        "Rungs mark themselves from Kalshi's settlements; self-test before every build"
+      ],
+      "chips": [
+        "Python",
+        "REST APIs",
+        "GitHub Actions",
+        "GitHub Pages"
+      ],
+      "shot_html": "<div class=\"shot kal\" aria-hidden=\"true\"><div class=\"big\">100<small>%</small></div><div class=\"leagues\"><span>NBA</span><span>NHL</span><span>NFL</span><span>Top 5 soccer</span><span>MLS</span><span>Cups</span></div><div class=\"hours\" id=\"hours\"></div><div class=\"cap\">Rebuilt every 15 minutes, around the clock</div></div>",
+      "links": [
+        {
+          "label": "Live page",
+          "url": "https://kingmike3608.github.io/kalshi-streaks/",
+          "main": true
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/Kingmike3608/kalshi-streaks"
+        }
+      ]
+    },
+    {
+      "repo": "StrikeReport",
+      "name": "Strike Report",
+      "kind": "Computer vision prototype",
+      "hero": "a pose-estimation analyzer for soccer shots",
+      "summary": "Upload a clip of a soccer shot or pass. Pose estimation finds the contact frame and grades five checkpoints: plant foot, knee angle, hip rotation, follow-through and head position.",
+      "bullets": [
+        "Shot and passing analyzers behind a small FastAPI server",
+        "ffmpeg fixes iPhone HEVC video and sideways rotation first",
+        "README lists its own limits: 2D angles, no ball tracking yet"
+      ],
+      "chips": [
+        "Python",
+        "MediaPipe",
+        "OpenCV",
+        "FastAPI",
+        "ffmpeg"
+      ],
+      "image": "img/strikereport.webp",
+      "badge": "Prototype",
+      "alt": "Strike Report: a blueprint-style page titled Measure the strike, not the highlight, with a stick-figure diagram of measurement points."
+    }
+  ]
+}

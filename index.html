@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kingmike3608 · Projects</title>
-<meta name="description" content="Projects by Kingmike3608: a journal web app, a Kalshi arbitrage scanner, a sports streaks page, websites for local businesses, an Obsidian theme and a soccer shot analyzer.">
+<!-- auto:desc --><meta name="description" content="Projects by Kingmike3608: a resale manager that lists clothes on every marketplace, a journal app that works offline, throwaway test environments for other operating systems, an open-source malware scanner, a Claude Code skill that tunes your network and computer, a Kalshi arbitrage scanner, a web studio with client previews, a streaks page with live scores rebuilt every 15 minutes and a pose-estimation analyzer for soccer shots."><!-- /auto:desc -->
 <meta property="og:title" content="Kingmike3608 · Projects">
-<meta property="og:description" content="A journal web app, a Kalshi arbitrage scanner, a sports streaks page, websites for local businesses, an Obsidian theme and a soccer shot analyzer.">
+<!-- auto:ogdesc --><meta property="og:description" content="A resale manager that lists clothes on every marketplace, a journal app that works offline, throwaway test environments for other operating systems, an open-source malware scanner, a Claude Code skill that tunes your network and computer, a Kalshi arbitrage scanner, a web studio with client previews, a streaks page with live scores rebuilt every 15 minutes and a pose-estimation analyzer for soccer shots."><!-- /auto:ogdesc -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kingmike3608.github.io/">
 <meta property="og:image" content="https://kingmike3608.github.io/img/og.jpg">
@@ -157,9 +157,10 @@ main{display:grid;gap:18px;min-width:0}
 .shot.kal .hours i{width:6px;border-radius:2px;background:rgba(255,255,255,.22)}
 .shot.kal .hours i.on{background:var(--amber)}
 .shot.kal .cap{font-size:11px;opacity:.7}
-.shot.arb{display:grid;align-content:center;gap:7px;padding:18px 22px;background:linear-gradient(150deg,#14201C,#1E302A 60%,#2E4A3E);color:#E8F2EC;font:500 13px/1.35 var(--mono)}
-.shot.arb .cmd{color:#9FE3B8;margin-bottom:4px}.shot.arb .out b{font-weight:600;color:#fff}.shot.arb .dim{opacity:.7}
-.shot.arb .cap{font:11px/1.3 var(--f);opacity:.6;margin-top:6px}
+.shot.term{display:grid;align-content:center;gap:7px;padding:18px 22px;background:linear-gradient(150deg,#14201C,#1E302A 60%,#2E4A3E);color:#E8F2EC;font:500 13px/1.35 var(--mono)}
+.shot.term .cmd{color:#9FE3B8;margin-bottom:4px}.shot.term .out b{font-weight:600;color:#fff}.shot.term .dim{opacity:.7}
+.shot.term .cap{font:11px/1.3 var(--f);opacity:.6;margin-top:6px}
+.shot.term .out{overflow-wrap:anywhere}
 .proj .body{padding:14px 6px 6px;display:flex;flex-direction:column;flex:1}
 .proj h3{font-size:18px;letter-spacing:-.025em;font-weight:600}
 .proj .kind{font-size:12px;color:var(--ink-2);margin-top:2px}
@@ -254,7 +255,7 @@ footer{text-align:center;font-size:12px;color:var(--ink-2);padding:6px 0 10px}
     <header class="top in" id="overview" style="--i:0">
       <div>
         <h1><span id="greet">Hello</span>, I'm Kingmike.</h1>
-        <p>I build small tools that do real work: websites for local businesses, sports data pages and trading tools, a journal app and a soccer shot analyzer.</p>
+        <p>I build small tools that do real work: apps, developer and security tools, sports data and trading tools, and websites for local businesses.</p>
       </div>
       <div class="acts">
         <a class="btn" href="#activity">Recent work</a>
@@ -267,60 +268,56 @@ footer{text-align:center;font-size:12px;color:var(--ink-2);padding:6px 0 10px}
         <span class="pill"><i></i>Shipping in 2026</span>
         <div class="hero-grid">
           <div>
-            <h2>Six projects, <em>one habit:</em> ship it, then check it.</h2>
-            <p>A journal app that works offline, a Kalshi arbitrage scanner, a streaks page with live scores rebuilt every 15 minutes, a web studio with client previews, a brain-shaped Obsidian theme and a pose-estimation analyzer for soccer shots.</p>
+            <!-- auto:hero --><h2>Nine projects, <em>one habit:</em> ship it, then check it.</h2>
+            <p>A resale manager that lists clothes on every marketplace, a journal app that works offline, throwaway test environments for other operating systems, an open-source malware scanner and 5 more.</p>
             <div class="mini">
-              <div><b class="num" data-to="64">64</b><span>commits</span></div>
-              <div><b class="num" data-to="8062">8,062</b><span>lines written</span></div>
-              <div><b class="num" data-to="4">4</b><span>languages</span></div>
+              <div><b class="num" data-to="120">120</b><span>commits</span></div>
+              <div><b class="num" data-to="24111">24,111</b><span>lines written</span></div>
+              <div><b class="num" data-to="9">9</b><span>languages</span></div>
             </div>
-          </div>
+          </div><!-- /auto:hero -->
           <div>
-            <div class="ring" role="img" aria-label="Lines of code by language: Python 52 percent, HTML and CSS 41 percent, JavaScript 6 percent, YAML 1 percent">
+            <!-- auto:ring --><div class="ring" role="img" aria-label="Lines of code by language: Python 46 percent, TypeScript 32 percent, HTML and CSS 15 percent, Other 7 percent">
               <svg viewBox="0 0 100 100" aria-hidden="true">
                 <circle class="track" cx="50" cy="50" r="42"/>
-                <circle class="seg" cx="50" cy="50" r="42" stroke="#fff" data-p="51.5" data-o="0"/>
-                <circle class="seg" cx="50" cy="50" r="42" stroke="#FFD2A8" data-p="41.4" data-o="51.5"/>
-                <circle class="seg" cx="50" cy="50" r="42" stroke="#FFB067" data-p="6.5" data-o="92.9"/>
-                <circle class="seg" cx="50" cy="50" r="42" stroke="rgba(43,22,18,.55)" data-p="1" data-o="99.4"/>
+                <circle class="seg" cx="50" cy="50" r="42" stroke="#fff" data-p="46.2" data-o="0.0"/><circle class="seg" cx="50" cy="50" r="42" stroke="#FFD2A8" data-p="31.9" data-o="46.2"/><circle class="seg" cx="50" cy="50" r="42" stroke="#FFB067" data-p="15.2" data-o="78.1"/><circle class="seg" cx="50" cy="50" r="42" stroke="rgba(43,22,18,.55)" data-p="6.7" data-o="93.3"/>
               </svg>
-              <div class="c"><b class="num">52%</b><span>Python</span></div>
+              <div class="c"><b class="num">46%</b><span>Python</span></div>
             </div>
             <div class="legend" aria-hidden="true">
-              <span><i style="background:#fff"></i>Python 4,154</span>
-              <span><i style="background:#FFD2A8"></i>HTML &amp; CSS 3,339</span>
-              <span><i style="background:#FFB067"></i>JavaScript 522 · YAML 47</span>
+              <span><i style="background:#fff"></i>Python 11,147</span><span><i style="background:#FFD2A8"></i>TypeScript 7,699</span><span><i style="background:#FFB067"></i>HTML &amp; CSS 3,658 · Other 1,607</span>
             </div>
+<!-- /auto:ring -->
           </div>
         </div>
       </div>
 
       <div class="cal glass lit in" style="--i:2">
-        <div class="cal-head"><span class="big num">55</span><div><b>commits in December</b><small>December 2026 · all six projects</small></div></div>
-        <div class="days" role="img" aria-label="December 2026 commit calendar: 16 commits on the 9th, 2 on the 11th, 5 on the 12th, 14 on the 13th, 1 on the 16th, 2 on the 17th, 5 on the 18th, 2 on the 21st and 8 on the 23rd">
+        <!-- auto:cal --><div class="cal-head"><span class="big num">111</span><div><b>commits in December</b><small>December 2026 · all nine projects</small></div></div>
+        <div class="days" role="img" aria-label="December 2026 commit calendar: 16 on the 9th, 2 on the 11th, 5 on the 12th, 14 on the 13th, 1 on the 16th, 1 on the 17th, 4 on the 18th, 29 on the 21st, 25 on the 22nd, 14 on the 23rd" data-counts='{"23": 14, "22": 25, "21": 29, "16": 1, "13": 14, "12": 5, "11": 2, "9": 16, "18": 4, "17": 1}' data-lead="1" data-days="31">
           <span class="h">M</span><span class="h">T</span><span class="h">W</span><span class="h">T</span><span class="h">F</span><span class="h">S</span><span class="h">S</span>
-        </div>
+        <!-- /auto:cal --></div>
         <div class="key"><i style="background:rgba(228,87,63,.28)"></i>1–2<i style="background:rgba(228,87,63,.55)"></i>3–9<i style="background:var(--coral)"></i>10+ commits</div>
       </div>
     </section>
 
     <section class="stats" aria-label="Numbers">
-      <div class="stat glass lit in" style="--i:3">
+      <!-- auto:stats --><div class="stat glass lit in" style="--i:3">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div>
-        <b class="num" data-to="6">6</b><div class="l">Projects</div><div class="s">July to December 2026</div>
+        <b class="num" data-to="9">9</b><div class="l">Projects</div><div class="s">July to December 2026</div>
       </div>
       <div class="stat glass lit in" style="--i:4">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M3 12h6M15 12h6"/></svg></div>
-        <span class="tag">+55 in Dec</span>
-        <b class="num" data-to="64">64</b><div class="l">Commits</div><div class="s">Per month, Jul–Dec</div>
-        <svg class="spark" viewBox="0 0 96 34" aria-hidden="true" data-v="7,0,0,0,2,55"><path/></svg>
+        <span class="tag">+111 in Dec</span>
+        <b class="num" data-to="120">120</b><div class="l">Commits</div><div class="s">Per month, Jul–Dec</div>
+        <svg class="spark" viewBox="0 0 96 34" aria-hidden="true" data-v="7,0,0,0,2,111"><path/></svg>
       </div>
       <div class="stat glass lit hot in" style="--i:5">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div>
-        <b class="num" data-to="8062">8,062</b><div class="l">Lines written by hand</div><div class="s">Running total. Libraries not counted</div>
-        <svg class="spark" viewBox="0 0 96 34" aria-hidden="true" data-v="2507,2507,2507,2507,3145,8062"><path/></svg>
+        <b class="num" data-to="24111">24,111</b><div class="l">Lines written by hand</div><div class="s">Running total. Libraries not counted</div>
+        <svg class="spark" viewBox="0 0 96 34" aria-hidden="true" data-v="2507,2507,2507,2507,3145,24111"><path/></svg>
       </div>
-      <div class="stat glass lit in" style="--i:6">
+      <!-- /auto:stats --><div class="stat glass lit in" style="--i:6">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <b class="num" data-to="96">96</b><div class="l">Scheduled builds a day</div><div class="s">kalshi-streaks, every 15 minutes by GitHub Actions</div>
       </div>
@@ -328,123 +325,119 @@ footer{text-align:center;font-size:12px;color:var(--ink-2);padding:6px 0 10px}
 
     <div class="sec-h" id="projects"><div><h2>Projects</h2><p>Newest first. Open the code or the live page.</p></div></div>
     <section class="projects" aria-label="Projects">
-      <article class="proj glass lit in" style="--i:7">
+      <!-- auto:projects --><article class="proj glass lit in" style="--i:7">
+        <div class="shot term" aria-hidden="true"><div class="cmd">1 photo &rarr; 8 marketplaces</div><div class="out"><b>eBay, Depop:</b> posted by the app</div><div class="out dim">6 more: ready to paste</div><div class="out">Sold once &rarr; down everywhere</div><div class="cap">No logins where automation isn't allowed</div></div>
+        <div class="body">
+          <h3>Resale manager</h3>
+          <div class="kind">Reselling app · Dec 2026</div>
+          <p>Photograph your clothes, check what the AI found, and approve. It writes a listing for each marketplace, publishes where the marketplace allows it, watches for sales and takes sold items down everywhere else.</p>
+          <ul><li>Publishes to eBay and Depop through their APIs</li><li>Prepares listings for Vinted, Grailed, Poshmark, Mercari and others to post by hand</li><li>Reads sale emails so a sold item comes down everywhere</li></ul>
+          <div class="chips"><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Drizzle</span><span class="chip">Docker</span><span class="chip">Vitest</span></div>
+          <div class="links"><span class="link off" title="This repository is private">Code is private</span></div>
+        </div>
+      </article>
+      <article class="proj glass lit in" style="--i:8">
         <div class="shot"><img src="img/algorithm.webp" alt="The Algorithm home screen: the question What just showed up in my life, and how will I respond? above two large buttons, Not interested and Interested." width="1280" height="800" loading="lazy"><span class="badge" style="left:auto;right:10px;top:auto;bottom:10px">Beta</span></div>
         <div class="body">
           <h3>The Algorithm</h3>
           <div class="kind">Journal web app · Dec 2026 · created by Risi Marie</div>
-          <p>A small journal for what you let in and what you leave alone. Tap Interested or Not interested, name it, and the week's insights show what you amplified and what you filtered out.</p>
-          <ul>
-            <li>Installs to a phone's home screen and works offline</li>
-            <li>No account: entries stay in your browser, with CSV export and import</li>
-            <li>Themes, logging sounds and a weekly insights view</li>
-          </ul>
+          <p>A small journal for what you let in and what you leave alone. Tap Interested or Not interested, name it, and the week&#x27;s insights show what you amplified and what you filtered out.</p>
+          <ul><li>Installs to a phone&#x27;s home screen and works offline</li><li>No account: entries stay in your browser, with CSV export and import</li><li>Themes, logging sounds and a weekly insights view</li></ul>
           <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">PWA</span><span class="chip">Service worker</span></div>
-          <div class="links"><a class="link main" href="https://kingmike3608.github.io/the-algorithm/">Try the beta<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="link" href="https://github.com/Kingmike3608/kingmike3608.github.io/tree/main/the-algorithm">Code</a></div>
+          <div class="links"><a class="link main" href="https://kingmike3608.github.io/the-algorithm/">Try the beta<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="link" href="https://github.com/Kingmike3608/Kingmike3608.github.io/tree/main/the-algorithm">Code</a></div>
         </div>
       </article>
-
-      <article class="proj glass lit in" style="--i:8">
-        <div class="shot arb" aria-hidden="true">
-          <div class="cmd">$ python -m kalshi_bot arb</div>
-          <div class="out"><b class="num">16,020</b> events scanned</div>
-          <div class="out"><b class="num">0</b> free combinations</div>
-          <div class="out dim">closest: +1.5¢ after fees</div>
-          <div class="cap">Dry run by default · hard spending caps</div>
+      <article class="proj glass lit in" style="--i:9">
+        <div class="shot term" aria-hidden="true"><div class="cmd">$ ulpose run linux -- make test</div><div class="out"><b>0.6 s</b> to first command</div><div class="out"><b>120 MB</b> idle memory</div><div class="out dim">regular VM: 2.1 s · 243 MB</div><div class="cap">Measured on an M3 Mac</div></div>
+        <div class="body">
+          <h3>ULPOSE</h3>
+          <div class="kind">Developer tool · Dec 2026</div>
+          <p>Light, disposable environments for testing software on another operating system, for developers and AI coding agents. Linux, Windows programs through Wine, and sandboxed macOS, from one command.</p>
+          <ul><li>A Linux environment runs its first command in 0.6 seconds (2.1 for a regular VM, on the same Mac)</li><li>About 120 MB of memory idle, against 243 MB for a VM</li><li>Says plainly what a pass means: Wine is not real Windows</li></ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Virtualization</span><span class="chip">Wine</span><span class="chip">Podman</span></div>
+          <div class="links"><a class="link main" href="https://github.com/Kingmike3608/ulpose">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
         </div>
+      </article>
+      <article class="proj glass lit in" style="--i:10">
+        <div class="shot"><img src="img/open-antimalware.webp" alt="The open-antimalware window: a protection score of 4 of 5, buttons to scan a folder, check a file or run one in a sandbox, and switches for malware protection, web protection, app blocking and VPN." width="1280" height="800" loading="lazy"><span class="badge">Release</span></div>
+        <div class="body">
+          <h3>open-antimalware</h3>
+          <div class="kind">Security app · Dec 2026</div>
+          <p>A small, open-source malware scanner for macOS, Windows and Linux: trojan checks, a sandbox for suspicious files, real-time protection with app and web blocking, a WireGuard VPN manager and leak checks, in plain Python.</p>
+          <ul><li>Checks files against MalwareBazaar, plus ClamAV and YARA if installed</li><li>Blocks about 18,000 known malware and phishing sites</li><li>Installers for macOS, Windows and Debian/Ubuntu; tested on every push</li></ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Sandboxing</span><span class="chip">WireGuard</span><span class="chip">GitHub Actions</span></div>
+          <div class="links"><a class="link main" href="https://github.com/Kingmike3608/open-antimalware">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+        </div>
+      </article>
+      <article class="proj glass lit in" style="--i:11">
+        <div class="shot term" aria-hidden="true"><div class="cmd">&gt; optimize my network</div><div class="out">Wi-Fi · latency · DNS · speed</div><div class="out">memory · CPU · battery · startup apps</div><div class="out dim">fixes ranked by impact, applied on your yes</div><div class="cap">macOS, Windows and Linux</div></div>
+        <div class="body">
+          <h3>Network Optimizer</h3>
+          <div class="kind">Claude Code skill · Dec 2026</div>
+          <p>A Claude Code skill that diagnoses a computer and its network on macOS, Windows or Linux, shows what changed since the last run, and applies only the fixes you approve.</p>
+          <ul><li>Wi-Fi, latency, DNS, throughput, bandwidth hogs and LAN devices</li><li>Memory, CPU hogs, battery, startup apps and security settings</li><li>Checks other machines over SSH or a USB-C cable; focus mode for one app</li></ul>
+          <div class="chips"><span class="chip">Shell</span><span class="chip">PowerShell</span><span class="chip">Claude Code</span><span class="chip">GitHub Actions</span></div>
+          <div class="links"><a class="link main" href="https://github.com/Kingmike3608/network-optimizer">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+        </div>
+      </article>
+      <article class="proj glass lit in" style="--i:12">
+        <div class="shot term" aria-hidden="true"><div class="cmd">$ python -m kalshi_bot arb</div><div class="out"><b class="num">16,020</b> events scanned</div><div class="out"><b class="num">0</b> free combinations</div><div class="out dim">closest: +1.5¢ after fees</div><div class="cap">Dry run by default · hard spending caps</div></div>
         <div class="body">
           <h3>kalshi-arb-scanner</h3>
           <div class="kind">Trading bot · Dec 2026</div>
           <p>Scans every open Kalshi market for risk-free combinations, props already clinched in live games, and tennis matches mispriced against the walkover rule. It reports honestly when nothing is there, which is most of the time.</p>
-          <ul>
-            <li>Full board in under a minute, priced after Kalshi's fee</li>
-            <li>Live NBA, NHL and NFL box scores for clinched lines</li>
-            <li>Signed API orders with per-pick and daily caps and a STOP file</li>
-          </ul>
+          <ul><li>Full board in under a minute, priced after Kalshi&#x27;s fee</li><li>Live NBA, NHL and NFL box scores for clinched lines</li><li>Signed API orders with per-pick and daily caps and a STOP file</li></ul>
           <div class="chips"><span class="chip">Python</span><span class="chip">REST APIs</span><span class="chip">RSA-PSS signing</span><span class="chip">Kalshi API</span></div>
           <div class="links"><span class="link off" title="This repository is private">Code is private</span></div>
         </div>
       </article>
-
-      <article class="proj glass lit in" style="--i:9">
-        <div class="shot"><img src="img/obsidian.webp" alt="An Obsidian graph view drawn as a glowing blue brain with a cerebellum and spinal cord, notes shown as bright nodes." width="1280" height="800" loading="lazy"><span class="badge">Theme</span></div>
-        <div class="body">
-          <h3>Obsidian neural theme</h3>
-          <div class="kind">Obsidian CSS snippet · Dec 2026</div>
-          <p>Turns Obsidian's graph view into a brain: notes glow as neurons inside a drawn cortex, cerebellum and spinal cord, with a pulse running down the cord.</p>
-          <ul>
-            <li>Brain art generated by a Python script, embedded as SVG</li>
-            <li>Graph forces tuned so notes settle inside the shape</li>
-            <li>One CSS snippet and a graph settings file to install</li>
-          </ul>
-          <div class="chips"><span class="chip">CSS</span><span class="chip">SVG</span><span class="chip">Python</span><span class="chip">Obsidian</span></div>
-          <div class="links"><span class="link off" title="This repository is private">Code is private</span></div>
-        </div>
-      </article>
-
-      <article class="proj glass lit in" style="--i:10">
+      <article class="proj glass lit in" style="--i:13">
         <div class="shot"><img src="img/callbright.webp" alt="The Callbright Web Studio homepage: a headline about websites that get local trades more phone calls, beside a phone showing a sample site." width="1280" height="800" loading="lazy"><span class="badge">Live</span></div>
         <div class="body">
           <h3>Callbright Web Studio</h3>
           <div class="kind">Web studio and site generator · Dec 2026</div>
-          <p>A one-person studio that builds websites for local trades. A Python build turns a business's public listing into a preview site in four motion styles.</p>
-          <ul>
-            <li>12 preview sites × 4 styles, from plain to a GSAP showpiece</li>
-            <li>Link-preview cards rendered with Playwright</li>
-            <li>Every page checked at phone and desktop widths before deploy</li>
-          </ul>
+          <p>A one-person studio that builds websites for local trades. A Python build turns a business&#x27;s public listing into a preview site in four motion styles.</p>
+          <ul><li>12 preview sites × 4 styles, from plain to a GSAP showpiece</li><li>Link-preview cards rendered with Playwright</li><li>Every page checked at phone and desktop widths before deploy</li></ul>
           <div class="chips"><span class="chip">Python</span><span class="chip">GSAP</span><span class="chip">Lenis</span><span class="chip">Cloudflare Workers</span><span class="chip">Stripe</span></div>
           <div class="links"><a class="link main" href="https://callbright-previews.callbright.workers.dev/">Live site<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><span class="link off" title="This repository is private">Code is private</span></div>
         </div>
       </article>
-
-      <article class="proj glass lit in" style="--i:11">
-        <div class="shot kal" aria-hidden="true">
-          <div class="big">100<small>%</small></div>
-          <div class="leagues"><span>NBA</span><span>NHL</span><span>NFL</span><span>Top 5 soccer</span><span>MLS</span><span>Cups</span></div>
-          <div class="hours" id="hours"></div>
-          <div class="cap">Rebuilt every 15 minutes, around the clock</div>
-        </div>
+      <article class="proj glass lit in" style="--i:14">
+        <div class="shot kal" aria-hidden="true"><div class="big">100<small>%</small></div><div class="leagues"><span>NBA</span><span>NHL</span><span>NFL</span><span>Top 5 soccer</span><span>MLS</span><span>Cups</span></div><div class="hours" id="hours"></div><div class="cap">Rebuilt every 15 minutes, around the clock</div></div>
         <div class="body">
           <h3>kalshi-streaks</h3>
           <div class="kind">Daily data page · Nov 2026</div>
           <p>Finds the highest Kalshi line each player or team has hit in every recent game, from ESPN game logs. Adds a parlay builder, longshots, a ladder challenge per sport with game-log charts and defense ranks, injuries, and live scores during games.</p>
-          <ul>
-            <li>9 leagues plus European cups and international soccer, one Python file</li>
-            <li>Pricing math: break-even, fees, expected value, season record %</li>
-            <li>Rungs mark themselves from Kalshi's settlements; self-test before every build</li>
-          </ul>
+          <ul><li>9 leagues plus European cups and international soccer, one Python file</li><li>Pricing math: break-even, fees, expected value, season record %</li><li>Rungs mark themselves from Kalshi&#x27;s settlements; self-test before every build</li></ul>
           <div class="chips"><span class="chip">Python</span><span class="chip">REST APIs</span><span class="chip">GitHub Actions</span><span class="chip">GitHub Pages</span></div>
           <div class="links"><a class="link main" href="https://kingmike3608.github.io/kalshi-streaks/">Live page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="link" href="https://github.com/Kingmike3608/kalshi-streaks">Code</a></div>
         </div>
       </article>
-
-      <article class="proj glass lit in" style="--i:12">
+      <article class="proj glass lit in" style="--i:15">
         <div class="shot"><img src="img/strikereport.webp" alt="Strike Report: a blueprint-style page titled Measure the strike, not the highlight, with a stick-figure diagram of measurement points." width="1280" height="800" loading="lazy"><span class="badge">Prototype</span></div>
         <div class="body">
           <h3>Strike Report</h3>
           <div class="kind">Computer vision prototype · Jul 2026</div>
           <p>Upload a clip of a soccer shot or pass. Pose estimation finds the contact frame and grades five checkpoints: plant foot, knee angle, hip rotation, follow-through and head position.</p>
-          <ul>
-            <li>Shot and passing analyzers behind a small FastAPI server</li>
-            <li>ffmpeg fixes iPhone HEVC video and sideways rotation first</li>
-            <li>README lists its own limits: 2D angles, no ball tracking yet</li>
-          </ul>
+          <ul><li>Shot and passing analyzers behind a small FastAPI server</li><li>ffmpeg fixes iPhone HEVC video and sideways rotation first</li><li>README lists its own limits: 2D angles, no ball tracking yet</li></ul>
           <div class="chips"><span class="chip">Python</span><span class="chip">MediaPipe</span><span class="chip">OpenCV</span><span class="chip">FastAPI</span><span class="chip">ffmpeg</span></div>
           <div class="links"><a class="link main" href="https://github.com/Kingmike3608/StrikeReport">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
         </div>
       </article>
+    <!-- /auto:projects --></article>
     </section>
 
     <section class="row4">
       <div class="panel glass lit in" id="stack" style="--i:13">
         <h2>Stack</h2><p class="sub">Lines written by hand, by language</p>
-        <div class="bars">
-          <div class="bar"><span>Python</span><span class="t"><i style="width:51.5%;background:var(--plum)"></i></span><span class="v num">4,154</span></div>
-          <div class="bar"><span>HTML &amp; CSS</span><span class="t"><i style="width:41.4%;background:var(--coral)"></i></span><span class="v num">3,339</span></div>
-          <div class="bar"><span>JavaScript</span><span class="t"><i style="width:6.5%;background:var(--amber)"></i></span><span class="v num">522</span></div>
-          <div class="bar"><span>YAML</span><span class="t"><i style="width:1%;background:var(--ink-2)"></i></span><span class="v num">47</span></div>
-        </div>
+        <!-- auto:bars --><div class="bars">
+          <div class="bar"><span>Python</span><span class="t"><i style="width:46.2%;background:var(--coral)"></i></span><span class="v num">11,147</span></div>
+          <div class="bar"><span>TypeScript</span><span class="t"><i style="width:31.9%;background:var(--plum)"></i></span><span class="v num">7,699</span></div>
+          <div class="bar"><span>HTML &amp; CSS</span><span class="t"><i style="width:15.2%;background:var(--amber)"></i></span><span class="v num">3,658</span></div>
+          <div class="bar"><span>Shell</span><span class="t"><i style="width:2.5%;background:var(--ink-2)"></i></span><span class="v num">592</span></div>
+          <div class="bar"><span>JavaScript</span><span class="t"><i style="width:1.3%;background:var(--coral)"></i></span><span class="v num">313</span></div>
+          <div class="bar"><span>Swift</span><span class="t"><i style="width:1.1%;background:var(--plum)"></i></span><span class="v num">259</span></div>
+        <!-- /auto:bars --></div>
         <div class="stack">
           <div><h4>Front end</h4><div class="chips" style="margin:0"><span class="chip">GSAP</span><span class="chip">Lenis</span><span class="chip">Responsive CSS</span><span class="chip">PWA</span><span class="chip">Accessibility</span></div></div>
           <div><h4>Back end and data</h4><div class="chips" style="margin:0"><span class="chip">FastAPI</span><span class="chip">MediaPipe</span><span class="chip">OpenCV</span><span class="chip">NumPy</span><span class="chip">REST APIs</span><span class="chip">Kalshi API</span><span class="chip">ESPN data</span></div></div>
@@ -453,20 +446,20 @@ footer{text-align:center;font-size:12px;color:var(--ink-2);padding:6px 0 10px}
       </div>
 
       <div class="panel glass lit in" id="activity" style="--i:14">
-        <h2>Recent work</h2><p class="sub">Latest commits across all six projects</p>
+        <h2>Recent work</h2><!-- auto:feed --><p class="sub">Latest commits across all nine projects</p>
         <ol class="feed">
-          <li><span class="dot" style="background:var(--amber)">TA</span><div><b>Let people import entries into The Algorithm beta</b><small>The Algorithm</small></div><time datetime="2026-12-23">Dec 23</time></li>
-          <li><span class="dot" style="background:var(--ink-2)">AS</span><div><b>Arbitrage scanner: risk-free combinations, clinched lines, tennis walkover value</b><small>kalshi-arb-scanner</small></div><time datetime="2026-12-21">Dec 21</time></li>
-          <li><span class="dot" style="background:var(--plum)">KS</span><div><b>Live scores and stats during games, rebuilt every 15 minutes</b><small>kalshi-streaks</small></div><time datetime="2026-12-18">Dec 18</time></li>
-          <li><span class="dot" style="background:var(--plum)">KS</span><div><b>Ladder picks: game-log bar charts, next-game defense ranks</b><small>kalshi-streaks</small></div><time datetime="2026-12-18">Dec 18</time></li>
-          <li><span class="dot" style="background:var(--ink-2)">ON</span><div><b>Neural network theme: brain and spinal cord graph view</b><small>Obsidian neural theme</small></div><time datetime="2026-12-17">Dec 17</time></li>
-          <li><span class="dot" style="background:var(--coral)">CB</span><div><b>Call script: ask for the owner by name, offer the built site and a video</b><small>Callbright Web Studio</small></div><time datetime="2026-12-16">Dec 16</time></li>
-        </ol>
+          <li><span class="dot" style="background:var(--coral)">RM</span><div><b>Find sales on hand-posted marketplaces from sale emails</b><small>Resale manager</small></div><time datetime="2026-12-23">Dec 23</time></li>
+          <li><span class="dot" style="background:var(--coral)">RM</span><div><b>Add the resale manager</b><small>Resale manager</small></div><time datetime="2026-12-23">Dec 23</time></li>
+          <li><span class="dot" style="background:var(--plum)">TA</span><div><b>Rename The Algorithm&#x27;s icon palette to Sienna and terracotta</b><small>The Algorithm</small></div><time datetime="2026-12-23">Dec 23</time></li>
+          <li><span class="dot" style="background:var(--plum)">TA</span><div><b>Match The Algorithm&#x27;s terracotta palette to its icon</b><small>The Algorithm</small></div><time datetime="2026-12-23">Dec 23</time></li>
+          <li><span class="dot" style="background:var(--plum)">TA</span><div><b>Let people import entries into The Algorithm beta</b><small>The Algorithm</small></div><time datetime="2026-12-23">Dec 23</time></li>
+          <li><span class="dot" style="background:var(--plum)">TA</span><div><b>Give The Algorithm beta its new icon and a creator credit</b><small>The Algorithm</small></div><time datetime="2026-12-23">Dec 23</time></li>
+        </ol><!-- /auto:feed -->
       </div>
     </section>
 
     <section class="contact glass lit in" id="contact" style="--i:15">
-      <div><h2>Want to see more?</h2><p>The code for kalshi-streaks, The Algorithm and Strike Report is public on GitHub.</p></div>
+      <div><h2>Want to see more?</h2><!-- auto:contact --><p>The code for The Algorithm, ULPOSE, open-antimalware, Network Optimizer, kalshi-streaks and Strike Report is public on GitHub.</p><!-- /auto:contact --></div>
       <a class="btn dark" href="https://github.com/Kingmike3608">Visit my GitHub</a>
     </section>
     <footer>Built by hand with HTML, CSS and a little JavaScript. Hosted on GitHub Pages.</footer>
@@ -479,10 +472,10 @@ footer{text-align:center;font-size:12px;color:var(--ink-2);padding:6px 0 10px}
   var h = new Date().getHours();
   document.getElementById("greet").textContent = h < 5 ? "Hello" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
 
-  /* December 2026 calendar: real commit counts by day */
-  var days = document.querySelector(".days"), counts = {9:16, 11:2, 12:5, 13:14, 16:1, 17:2, 18:5, 21:2, 23:8};
-  for (var i = 0; i < 1; i++) days.insertAdjacentHTML("beforeend", "<span></span>"); /* Dec 1 2026 is a Tuesday */
-  for (var d = 1; d <= 31; d++) {
+  /* This month's calendar: real commit counts by day, written in by tools/build_portfolio.py */
+  var days = document.querySelector(".days"), counts = JSON.parse(days.dataset.counts || "{}"), lead = +days.dataset.lead || 0, last = +days.dataset.days || 31;
+  for (var i = 0; i < lead; i++) days.insertAdjacentHTML("beforeend", "<span></span>");
+  for (var d = 1; d <= last; d++) {
     var c = counts[d] || 0, cls = c >= 10 ? "d3" : c >= 3 ? "d2" : c >= 1 ? "d1" : "";
     days.insertAdjacentHTML("beforeend", '<span class="num ' + cls + '"' + (c ? ' title="' + c + ' commits"' : "") + ">" + d + "</span>");
   }
