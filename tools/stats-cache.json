@@ -499,6 +499,14 @@
    "commits": [
     [
      "2026-12-23",
+     "Merge pull request #4 from Kingmike3608/docs/agent-efficiency"
+    ],
+    [
+     "2026-12-23",
+     "Show in the README what testing costs an agent"
+    ],
+    [
+     "2026-12-23",
      "Merge pull request #3 from Kingmike3608/improve/fewer-round-trips"
     ],
     [

@@ -20,7 +20,7 @@ My portfolio. Live at **https://kingmike3608.github.io/**
 | Strike Report | Upload a clip of a soccer shot or pass. Pose estimation finds the contact frame and grades five checkpoints: plant foot, knee angle, hip rotation, follow-through and head position. | [Code](https://github.com/Kingmike3608/StrikeReport) |
 <!-- /auto:table -->
 
-Every number on the page (commits, lines of code, languages, this month's commit calendar) comes from the repos' own git history as of <!-- auto:asof -->December 23, 2026<!-- /auto:asof -->: every tracked line of source code (Python, TypeScript, HTML, CSS, JavaScript, YAML, shell and PowerShell). Generated pages, minified files and third-party libraries aren't counted. The Algorithm's commits are the ones under `the-algorithm/`.
+Every number on the page (commits, lines of code, languages, this month's commit calendar) comes from the repos' own git history as of <!-- auto:asof -->December 24, 2026<!-- /auto:asof -->: every tracked line of source code (Python, TypeScript, HTML, CSS, JavaScript, YAML, shell and PowerShell). Generated pages, minified files and third-party libraries aren't counted. The Algorithm's commits are the ones under `the-algorithm/`.
 
 ## How it's built
 
