@@ -1,6 +1,6 @@
 {
  "history": {
-  "2026-12": 24111
+  "2026-12": 26057
  },
  "projects": {
   "Kingmike3608.github.io|the-algorithm/": {
@@ -363,6 +363,98 @@
   "open-antimalware|": {
    "commits": [
     [
+     "2026-12-24",
+     "Use the new pictures in the release notes"
+    ],
+    [
+     "2026-12-24",
+     "Show the pictures of the window complete, with their edges"
+    ],
+    [
+     "2026-12-24",
+     "Windows: uninstall cleanly while something still runs"
+    ],
+    [
+     "2026-12-24",
+     "Wait until the Windows uninstaller is done before checking what's left"
+    ],
+    [
+     "2026-12-24",
+     "Don't report a failure when the other part was faster"
+    ],
+    [
+     "2026-12-24",
+     "Record a file before moving it to quarantine"
+    ],
+    [
+     "2026-12-24",
+     "Try a download again when the server has a short problem"
+    ],
+    [
+     "2026-12-24",
+     "Try the update from the last version before every release"
+    ],
+    [
+     "2026-12-24",
+     "Never miss a file that lands during a check"
+    ],
+    [
+     "2026-12-24",
+     "Don't call our own startup entry suspicious"
+    ],
+    [
+     "2026-12-24",
+     "Describe version 1.0.0"
+    ],
+    [
+     "2026-12-24",
+     "Try real protection on macOS, Windows and Linux before every release"
+    ],
+    [
+     "2026-12-24",
+     "Windows: keep protecting while a big download is checked"
+    ],
+    [
+     "2026-12-24",
+     "Say when a .7z or .rar file couldn't be looked into"
+    ],
+    [
+     "2026-12-24",
+     "Scan with a list from today, and never call an unread file fine"
+    ],
+    [
+     "2026-12-24",
+     "Give the app an icon, and draw it sharply on high-resolution Windows screens"
+    ],
+    [
+     "2026-12-24",
+     "Open at login without a Dock icon, and say when a new version is out"
+    ],
+    [
+     "2026-12-24",
+     "Show scan results as cards you can act on"
+    ],
+    [
+     "2026-12-24",
+     "Find trojans hidden in disk images, installers and archives"
+    ],
+    [
+     "2026-12-24",
+     "Make real-time protection survive updates, bursts of files and subfolders"
+    ],
+    [
+     "2026-12-24",
+     "Know 175,000 malware files without an account"
+    ],
+    [
+     "2026-12-24",
+     "Look behind bash and python in startup items; don't trust nameless signatures"
+    ],
+    [
+     "2026-12-24",
+     "Fix hangs, crashes and scans that missed or repeated things"
+    ],
+    [
      "2026-12-22",
      "Refined card design for the window"
     ],
@@ -469,9 +561,9 @@
    ],
    "loc": {
     "HTML & CSS": 257,
-    "Python": 4279,
-    "Shell": 40,
-    "YAML": 99
+    "Python": 6129,
+    "Shell": 42,
+    "YAML": 193
    }
   },
   "resale-manager|": {
