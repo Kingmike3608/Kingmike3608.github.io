@@ -1,6 +1,6 @@
 {
  "history": {
-  "2026-12": 26057
+  "2026-12": 26208
  },
  "projects": {
   "Kingmike3608.github.io|the-algorithm/": {
@@ -363,6 +363,46 @@
   "open-antimalware|": {
    "commits": [
     [
+     "2026-12-25",
+     "Version 1.0.1"
+    ],
+    [
+     "2026-12-25",
+     "Only count PowerShell's own -e as hidden code"
+    ],
+    [
+     "2026-12-25",
+     "Real-time protection: report a suspicious file only once"
+    ],
+    [
+     "2026-12-25",
+     "Don't take robocopy's /E for hidden PowerShell"
+    ],
+    [
+     "2026-12-25",
+     "Cope with systems that lack or forbid crontab, ip or systemd"
+    ],
+    [
+     "2026-12-25",
+     "Don't miss a file that lands just after a check began"
+    ],
+    [
+     "2026-12-25",
+     "Linux: ask for the password on Debian 13 too"
+    ],
+    [
+     "2026-12-25",
+     "Recognise hidden PowerShell in its short forms too"
+    ],
+    [
+     "2026-12-25",
+     "Sandbox: a file that never ran is an error, not an all-clear"
+    ],
+    [
+     "2026-12-25",
+     "Mac sandbox: don't blame a file for what macOS starts meanwhile"
+    ],
+    [
      "2026-12-24",
      "Use the new pictures in the release notes"
     ],
@@ -561,7 +601,7 @@
    ],
    "loc": {
     "HTML & CSS": 257,
-    "Python": 6129,
+    "Python": 6280,
     "Shell": 42,
     "YAML": 193
    }
