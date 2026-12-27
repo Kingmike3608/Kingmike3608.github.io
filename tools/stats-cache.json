@@ -2,8 +2,8 @@
  "builds": {
   "count": 30,
   "hours": [
-   4,
-   2,
+   3,
+   3,
    1,
    0,
    0,
@@ -29,7 +29,7 @@
   ]
  },
  "history": {
-  "2026-12": 26212
+  "2026-12": 26677
  },
  "projects": {
   "Kingmike3608.github.io|the-algorithm/": {
@@ -252,6 +252,22 @@
    "commits": [
     [
      "2026-12-27",
+     "Track record: add NFL and NHL, with a table by league"
+    ],
+    [
+     "2026-12-27",
+     "Track record: compare price and hit rate on the same lines"
+    ],
+    [
+     "2026-12-27",
+     "Treat a $1.00 ask as no price"
+    ],
+    [
+     "2026-12-27",
+     "Track record tab, tap-to-open breakdowns, and no more profit claims from season records"
+    ],
+    [
+     "2026-12-27",
      "Fix game dates a day late in ladder charts; stop claiming 15-minute rebuilds"
     ],
     [
@@ -324,7 +340,7 @@
     ]
    ],
    "loc": {
-    "Python": 1884,
+    "Python": 2349,
     "YAML": 47
    }
   },
