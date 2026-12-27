@@ -29,7 +29,7 @@
   ]
  },
  "history": {
-  "2026-12": 26208
+  "2026-12": 26212
  },
  "projects": {
   "Kingmike3608.github.io|the-algorithm/": {
@@ -251,6 +251,10 @@
   "kalshi-streaks|": {
    "commits": [
     [
+     "2026-12-27",
+     "Fix game dates a day late in ladder charts; stop claiming 15-minute rebuilds"
+    ],
+    [
      "2026-12-18",
      "Live scores and stats during games, new-build check, rebuild every 15 minutes"
     ],
@@ -320,7 +324,7 @@
     ]
    ],
    "loc": {
-    "Python": 1880,
+    "Python": 1884,
     "YAML": 47
    }
   },
