@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kingmike3608 · Projects</title>
-<!-- auto:desc --><meta name="description" content="Projects by Kingmike3608: a resale manager that lists clothes on every marketplace, a journal app that works offline, throwaway test environments for other operating systems, an open-source malware scanner, a Claude Code skill that tunes your network and computer, a Kalshi arbitrage scanner, a web studio with client previews, a streaks page with live scores rebuilt every 15 minutes and a pose-estimation analyzer for soccer shots."><!-- /auto:desc -->
+<!-- auto:desc --><meta name="description" content="Projects by Kingmike3608: a resale manager that lists clothes on every marketplace, a journal app that works offline, throwaway test environments for other operating systems, an open-source malware scanner, a Claude Code skill that tunes your network and computer, a Kalshi arbitrage scanner, a web studio with client previews, a streaks page with live scores and a pose-estimation analyzer for soccer shots."><!-- /auto:desc -->
 <meta property="og:title" content="Kingmike3608 · Projects">
-<!-- auto:ogdesc --><meta property="og:description" content="A resale manager that lists clothes on every marketplace, a journal app that works offline, throwaway test environments for other operating systems, an open-source malware scanner, a Claude Code skill that tunes your network and computer, a Kalshi arbitrage scanner, a web studio with client previews, a streaks page with live scores rebuilt every 15 minutes and a pose-estimation analyzer for soccer shots."><!-- /auto:ogdesc -->
+<!-- auto:ogdesc --><meta property="og:description" content="A resale manager that lists clothes on every marketplace, a journal app that works offline, throwaway test environments for other operating systems, an open-source malware scanner, a Claude Code skill that tunes your network and computer, a Kalshi arbitrage scanner, a web studio with client previews, a streaks page with live scores and a pose-estimation analyzer for soccer shots."><!-- /auto:ogdesc -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kingmike3608.github.io/">
 <meta property="og:image" content="https://kingmike3608.github.io/img/og.jpg">
@@ -319,7 +319,7 @@ footer{text-align:center;font-size:12px;color:var(--ink-2);padding:6px 0 10px}
       </div>
       <!-- /auto:stats --><div class="stat glass lit in" style="--i:6">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <b class="num" data-to="96">96</b><div class="l">Scheduled builds a day</div><div class="s">kalshi-streaks, every 15 minutes by GitHub Actions</div>
+        <!-- auto:builds --><b class="num" data-to="30">30</b><div class="l">Automatic builds this week</div><div class="s">kalshi-streaks, last 7 days on GitHub Actions</div><!-- /auto:builds -->
       </div>
     </section>
 
@@ -403,7 +403,7 @@ footer{text-align:center;font-size:12px;color:var(--ink-2);padding:6px 0 10px}
         </div>
       </article>
       <article class="proj glass lit in" style="--i:14">
-        <div class="shot kal" aria-hidden="true"><div class="big">100<small>%</small></div><div class="leagues"><span>NBA</span><span>NHL</span><span>NFL</span><span>Top 5 soccer</span><span>MLS</span><span>Cups</span></div><div class="hours" id="hours"></div><div class="cap">Rebuilt every 15 minutes, around the clock</div></div>
+        <div class="shot kal" aria-hidden="true"><div class="big">100<small>%</small></div><div class="leagues"><span>NBA</span><span>NHL</span><span>NFL</span><span>Top 5 soccer</span><span>MLS</span><span>Cups</span></div><div class="hours" id="hours" data-h="4,2,1,0,0,1,1,3,1,1,0,1,0,1,2,2,1,0,1,1,4,1,1,1"></div><div class="cap">Rebuilt itself 30 times in the last 7 days</div></div>
         <div class="body">
           <h3>kalshi-streaks</h3>
           <div class="kind">Daily data page · Nov 2026</div>
@@ -480,9 +480,9 @@ footer{text-align:center;font-size:12px;color:var(--ink-2);padding:6px 0 10px}
     days.insertAdjacentHTML("beforeend", '<span class="num ' + cls + '"' + (c ? ' title="' + c + ' commits"' : "") + ">" + d + "</span>");
   }
 
-  /* kalshi-streaks schedule: 24 hours, every one lit (the cron runs every 15 minutes, around the clock) */
-  var hrs = document.getElementById("hours");
-  for (var k = 0; k < 24; k++) hrs.insertAdjacentHTML("beforeend", '<i class="on" style="height:100%"></i>');
+  /* kalshi-streaks: one bar per hour of the day (UTC), taller the more often it rebuilt then in the last 7 days */
+  var hrs = document.getElementById("hours"), per = hrs ? (hrs.dataset.h || "").split(",").map(Number) : [], most = Math.max.apply(0, per.concat(1));
+  per.forEach(function(n){ hrs.insertAdjacentHTML("beforeend", '<i class="' + (n ? "on" : "") + '" style="height:' + (n ? 40 + 60 * n / most : 22) + '%"></i>'); });
 
   /* Sparklines from real series */
   document.querySelectorAll("svg.spark").forEach(function(s){

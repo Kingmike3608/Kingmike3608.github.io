@@ -200,7 +200,7 @@
       "repo": "kalshi-streaks",
       "name": "kalshi-streaks",
       "kind": "Daily data page",
-      "hero": "a streaks page with live scores rebuilt every 15 minutes",
+      "hero": "a streaks page with live scores",
       "summary": "Finds the highest Kalshi line each player or team has hit in every recent game, from ESPN game logs. Adds a parlay builder, longshots, a ladder challenge per sport with game-log charts and defense ranks, injuries, and live scores during games.",
       "bullets": [
         "9 leagues plus European cups and international soccer, one Python file",
@@ -213,7 +213,7 @@
         "GitHub Actions",
         "GitHub Pages"
       ],
-      "shot_html": "<div class=\"shot kal\" aria-hidden=\"true\"><div class=\"big\">100<small>%</small></div><div class=\"leagues\"><span>NBA</span><span>NHL</span><span>NFL</span><span>Top 5 soccer</span><span>MLS</span><span>Cups</span></div><div class=\"hours\" id=\"hours\"></div><div class=\"cap\">Rebuilt every 15 minutes, around the clock</div></div>",
+      "shot_html": "<div class=\"shot kal\" aria-hidden=\"true\"><div class=\"big\">100<small>%</small></div><div class=\"leagues\"><span>NBA</span><span>NHL</span><span>NFL</span><span>Top 5 soccer</span><span>MLS</span><span>Cups</span></div><div class=\"hours\" id=\"hours\" data-h=\"{HOURS}\"></div><div class=\"cap\">Rebuilt itself {BUILDS} times in the last 7 days</div></div>",
       "links": [
         {
           "label": "Live page",

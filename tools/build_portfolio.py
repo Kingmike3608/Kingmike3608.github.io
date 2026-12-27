@@ -90,6 +90,17 @@ def readme_summary(d):
     return ""
 
 
+def scheduled_builds(repo, days=7):
+    """How many scheduled builds GitHub really ran, and at which UTC hours. GitHub skips many scheduled runs, so
+    the cron line says what was asked for, not what happened."""
+    since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    d = api(f"/repos/{OWNER}/{repo}/actions/runs?event=schedule&status=success&created=%3E%3D{since}&per_page=100")
+    hours = [0] * 24
+    for r in d["workflow_runs"]:
+        hours[int(r["created_at"][11:13])] += 1
+    return dict(count=d["total_count"], hours=hours)
+
+
 def month_label(day):
     return dt.date.fromisoformat(day).strftime("%b %Y")
 
@@ -185,6 +196,14 @@ def main(today=None):
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     projects.sort(key=lambda p: min(c[0] for c in p["stats"]["commits"]), reverse=True)
+    try:
+        cache["builds"] = scheduled_builds("kalshi-streaks")
+    except Exception as e:
+        print(f"  build count unavailable, using the last saved one: {e}", file=sys.stderr)
+    builds = cache.get("builds") or dict(count=0, hours=[0] * 24)
+    for p in projects:
+        if p.get("shot_html"):
+            p["shot_html"] = p["shot_html"].replace("{BUILDS}", num(builds["count"])).replace("{HOURS}", ",".join(map(str, builds["hours"])))
 
     loc = {}
     for p in projects:
@@ -284,6 +303,7 @@ def main(today=None):
         <svg class="spark" viewBox="0 0 96 34" aria-hidden="true" data-v="{",".join(map(str, lines_series))}"><path/></svg>
       </div>
       ''')
+    idx = replace(idx, "builds", f'''<b class="num" data-to="{builds["count"]}">{num(builds["count"])}</b><div class="l">Automatic builds this week</div><div class="s">kalshi-streaks, last 7 days on GitHub Actions</div>''')
     idx = replace(idx, "projects", "".join(card(p, i) for i, p in enumerate(projects)).rstrip() + "\n    ")
     bar_rows = "".join(f'''
           <div class="bar"><span>{esc(l)}</span><span class="t"><i style="width:{max(pct(n), 1)}%;background:{COLORS[i % 4]}"></i></span><span class="v num">{num(n)}</span></div>'''
