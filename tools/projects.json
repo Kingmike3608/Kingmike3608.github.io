@@ -204,7 +204,7 @@
       "summary": "Finds the highest Kalshi line each player or team has hit in every recent game, from ESPN game logs. Adds a parlay builder, longshots, a ladder challenge per sport with game-log charts and defense ranks, injuries, and live scores during games.",
       "bullets": [
         "9 leagues plus European cups and international soccer, one Python file",
-        "Pricing math: break-even, fees, expected value, season record %",
+        "Publishes its own track record, replayed against Kalshi's settled results",
         "Rungs mark themselves from Kalshi's settlements; self-test before every build"
       ],
       "chips": [
