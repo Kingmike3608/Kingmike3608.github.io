@@ -1,19 +1,19 @@
 {
  "builds": {
-  "count": 30,
+  "count": 29,
   "hours": [
    3,
    3,
    1,
    0,
    0,
+   0,
    1,
-   1,
-   3,
+   4,
    1,
    1,
    0,
-   1,
+   0,
    0,
    1,
    2,
@@ -250,6 +250,10 @@
   },
   "kalshi-streaks|": {
    "commits": [
+    [
+     "2026-12-27",
+     "Breakdowns: say when a line has no price instead of a 0\u00a2 break-even"
+    ],
     [
      "2026-12-27",
      "Track record: add NFL and NHL, with a table by league"
